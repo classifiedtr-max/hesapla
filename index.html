@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>101 Hesapla | Online 101 Farklı Hesaplayıcı 🧮</title>
+<meta name="title" content="101 Hesapla | 101 Farklı Hesaplayıcı Tek Sayfada 🧮">
+<meta name="description" content="101 Hesapla — Matematik, finans, sağlık, mühendislik, eğitim, teknoloji ve günlük yaşam için 101 farklı online hesaplayıcı. Hızlı, kolay ve eğlenceli hesaplamalar tek sayfada!">
+<meta name="keywords" content="101hesapla, hesap makinesi, online hesaplama, faiz hesaplayıcı, BMI, mühendislik hesaplayıcı, fizik, kimya, finans hesaplama, matematik hesap makinesi, hesaplayıcı sitesi, pratik hesaplama, web calculator, 101 hesapla">
+<meta name="author" content="101 Hesapla Ekibi">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+<link rel="canonical" href="https://hesapla.42web.io">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#0284c7">
+<meta name="revisit-after" content="3 days">
+<meta name="language" content="Turkish">
+
+<style>
+body {margin:0; font-family:sans-serif; background:#f9fafb;}
+
+/* HERO */
+.hero {background:#0369a1; color:white; padding:60px 20px; text-align:center;}
+.hero h1 {font-size:2.8em; margin-bottom:10px;}
+.hero p {font-size:1.3em; opacity:0.9;}
+
+/* SIDEBAR */
+.sidebar {width:250px; background:#0369a1; color:white; padding:20px; position:fixed; top:0; bottom:0; overflow-y:auto; transition:transform 0.3s; z-index:1000;}
+.sidebar h2 {font-size:1.5em; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:5px;}
+.sidebar h3 {font-size:1.1em; margin-top:15px;}
+.sidebar a {display:block; color:#e0f2fe; margin:4px 0; padding:4px 6px; border-radius:5px; text-decoration:none; font-size:0.9em;}
+.sidebar a:hover {background: rgba(255,255,255,0.2);}
+.menu-toggle {display:none; position:fixed; top:10px; left:10px; background:#0369a1; color:white; border:none; font-size:24px; border-radius:5px; z-index:1100; padding:5px 10px; cursor:pointer;}
+@media (max-width:992px){.sidebar {transform:translateX(-100%);} .sidebar.open {transform:translateX(0);} .menu-toggle {display:block;}}
+
+/* MAIN & FOOTER WRAPPER */
+.content-wrapper {margin-left:300px; transition:margin-left 0.3s;}
+@media (max-width:992px){.content-wrapper {margin-left:0;}}
+
+/* MAIN GRID */
+.main {padding:20px;}
+.calc-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+.calculator {padding:20px; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.1); transition:transform 0.2s; background:#f0f9ff;}
+.calculator h3 {margin-top:0;}
+.calculator p {font-size:0.95em; opacity:0.85;}
+.calculator input {display:block; width:100%; padding:8px; margin:5px 0; border-radius:6px; border:1px solid #ccc;}
+.calculator button {width:100%; padding:10px; margin-top:5px; background:#0369a1; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold;}
+.calculator button:hover {background:#0284c7;}
+.bold {font-weight:bold;}
+
+/* Footer */
+footer {background:#f8fafc; border-top:2px solid #e2e8f0; padding:40px 20px; font-family:Arial, sans-serif; color:#0f172a;}
+footer .footer-inner {max-width:1200px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:30px;}
+@media (max-width:992px){footer .footer-inner {grid-template-columns:1fr;}}
+
+/* Scroll Top */
+#scrollTopBtn {position: fixed; bottom: 30px; right: 30px; z-index: 100; background-color: #0284c7; color: white; border: none; outline: none; width: 50px; height: 50px; border-radius: 50%; font-size: 22px; cursor: pointer; display: none; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); transition: all 0.3s ease;}
+#scrollTopBtn:hover {background-color: #0369a1; transform: scale(1.1);}
+@media (max-width: 600px) {#scrollTopBtn {bottom: 20px; right: 20px; width: 45px; height: 45px; font-size: 20px;}}
+
+/* Calculator hover effects */
+.calculator {transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;}
+.calculator:hover {transform: translateY(-5px) scale(1.02); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); background-color: #e0f2fe;}
+.calculator input:focus {border-color: #0284c7; box-shadow: 0 0 5px #0284c7; outline: none; transition: all 0.3s ease;}
+.calculator button {transition: background-color 0.3s ease, transform 0.2s ease;}
+.calculator button:hover {background-color: #0369a1; transform: scale(1.05);}
+@keyframes fadeInUp {from {opacity: 0; transform: translateY(20px);} to {opacity: 1; transform: translateY(0);}}
+.calculator {animation: fadeInUp 0.6s ease forwards;}
+.calc-grid .calculator:nth-child(1) { animation-delay: 0.1s; }
+.calc-grid .calculator:nth-child(2) { animation-delay: 0.2s; }
+.calc-grid .calculator:nth-child(3) { animation-delay: 0.3s; }
+
+/* Smooth scroll */
+html {scroll-behavior: smooth;}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const links = document.querySelectorAll('a[href^="#"]');
+  links.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) {
+        window.scrollTo({top: target.offsetTop - 20, behavior: 'smooth'});
+      }
+    });
+  });
+});
+
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+</script>
+
+</head>
+<body>
+
+<!-- MENU TOGGLE FOR MOBILE -->
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+<h2>📂 Hesaplayıcılar</h2>
+<h3>🧮 Temel Matematik</h3>
+<a href="#calc1">Toplama</a><a href="#calc2">Çıkarma</a><a href="#calc3">Çarpma</a><a href="#calc4">Bölme</a><a href="#calc5">Yüzde</a>
+<a href="#calc6">Oran</a><a href="#calc7">Karekök</a><a href="#calc8">Üs</a><a href="#calc9">Ortalama</a><a href="#calc10">Mod</a>
+<h3>📈 Bilimsel Matematik</h3>
+<a href="#calc11">Sinüs</a><a href="#calc12">Kosinüs</a><a href="#calc13">Tanjant</a><a href="#calc14">Logaritma</a><a href="#calc15">Faktöriyel</a>
+<a href="#calc16">Permütasyon</a><a href="#calc17">Kombinasyon</a><a href="#calc18">Radyan / Derece</a><a href="#calc19">Bilimsel Notasyon</a><a href="#calc20">Lineer Denklem</a>
+<h3>💰 Finans</h3>
+<a href="#calc21">Kredi Taksit</a><a href="#calc22">Faiz</a><a href="#calc23">Bileşik Faiz</a><a href="#calc24">Yatırım Getirisi</a><a href="#calc25">Birikim</a>
+<a href="#calc26">Enflasyon</a><a href="#calc27">Net Maaş</a><a href="#calc28">Vergi</a><a href="#calc29">Döviz</a><a href="#calc30">Kredi Kartı Borç</a>
+<h3>🧍‍♂️ Sağlık & Fitness</h3>
+<a href="#calc31">BMI</a><a href="#calc32">Kalori</a><a href="#calc33">Vücut Yağı</a><a href="#calc34">Su İhtiyacı</a><a href="#calc35">Nabız</a>
+<a href="#calc36">Adım / Kalori</a><a href="#calc37">Yaş</a><a href="#calc38">Uyku Döngüsü</a><a href="#calc39">Gebelik Haftası</a><a href="#calc40">Vücut Ölçü Takibi</a>
+<h3>📚 Eğitim</h3>
+<a href="#calc41">Not Ortalaması</a><a href="#calc42">Sınav Puanı</a><a href="#calc43">Yüzdelik Dilim</a><a href="#calc44">Zaman / Soru</a><a href="#calc45">Not Yükseltme</a>
+<a href="#calc46">Sınav Performans</a><a href="#calc47">Ortalama Artış</a><a href="#calc48">Kredi Hesaplayıcı (Eğitim)</a><a href="#calc49">Katkı Puanı</a><a href="#calc50">Final Gerekli Not</a>
+<h3>⚙️ Mühendislik & Fizik</h3>
+<a href="#calc51">Hız</a><a href="#calc52">İvme</a><a href="#calc53">Kuvvet</a><a href="#calc54">Enerji</a><a href="#calc55">Yoğunluk</a>
+<a href="#calc56">Basınç</a><a href="#calc57">Ohm Kanunu</a><a href="#calc58">Elektrik Gücü</a><a href="#calc59">Dalga Boyu</a><a href="#calc60">Isı Enerjisi</a>
+<h3>🧪 Kimya</h3>
+<a href="#calc61">Molarite</a><a href="#calc62">Mol Dönüştürücü</a><a href="#calc63">Yoğunluk (Kimya)</a><a href="#calc64">Gaz Kanunu</a><a href="#calc65">Reaksiyon Verimi</a>
+<a href="#calc66">Seyreltme</a><a href="#calc67">pH</a><a href="#calc68">Kütle Yüzdesi</a><a href="#calc69">Atom Kütlesi</a><a href="#calc70">Gaz Yoğunluğu</a>
+<h3>🌍 Dönüştürücüler</h3>
+<a href="#calc71">Uzunluk</a><a href="#calc72">Ağırlık</a><a href="#calc73">Hacim</a><a href="#calc74">Alan</a><a href="#calc75">Sıcaklık</a>
+<a href="#calc76">Zaman</a><a href="#calc77">Veri Boyutu</a><a href="#calc78">Hız</a><a href="#calc79">Enerji</a><a href="#calc80">Para Birimi</a>
+<h3>🍽 Günlük & Eğlencelik</h3>
+<a href="#calc81">Bahşiş</a><a href="#calc82">Fatura Paylaştırıcı</a><a href="#calc83">Zaman Farkı</a><a href="#calc84">Tarih Ekleme/Çıkarma</a><a href="#calc85">Yaş</a>
+<a href="#calc86">Doğum Günü Sayaç</a><a href="#calc87">Kalori Takipçisi</a><a href="#calc88">Harcama Takipçisi</a><a href="#calc89">Yol Süresi</a><a href="#calc90">Yakıt Tüketimi</a>
+<h3>💻 Teknoloji & Dijital</h3>
+<a href="#calc91">IP Alt Ağ</a><a href="#calc92">Dosya Aktarım Süresi</a><a href="#calc93">İndirme Süresi</a><a href="#calc94">Pil Ömrü</a><a href="#calc95">Veri Depolama</a>
+<a href="#calc96">Ekran PPI</a><a href="#calc97">FPS / Hz</a><a href="#calc98">Kripto Getiri</a><a href="#calc99">Bulut Depolama Maliyeti</a><a href="#calc100">Sunucu Uptime</a>
+<h3>🎯 Eğlencelik</h3>
+<a href="#calc101">Rastgele Sayı Üretici</a><a href="#calc102">Rastgele Renk Üretici</a><a href="#calc103">Zar At</a>
+</div>
+
+<!-- MAIN + FOOTER WRAPPER -->
+<div class="content-wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>101 Hesapla 🧮</h1>
+    <p>Tüm hesaplamalarınız tek sayfada, hızlı ve eğlenceli!</p>
+  </div>
+  
+  <!-- TESTIMONIALS SECTION -->
+<section id="testimonials" style="padding:60px 20px;background:#fff;">
+<div class="container center">
+<h2 style="font-size:2em;color:#0369a1;">🗣 Kullanıcılarımız Ne Diyor?</h2>
+<p style="opacity:0.8;margin-bottom:40px;">Kategorilere göre hızlıca erişebilir, istediğiniz hesaplamayı <span class="bold">anında yapabilirsiniz</span></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+<div style="background:#f0f9ff;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);transition:transform 0.3s;cursor:pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+<p>🧮 "<span class='bold'>Toplama ve yüzdeleri</span> artık saniyeler içinde hesaplayabiliyorum!"</p>
+<p style="margin-top:10px;font-weight:bold;">— Ahmet K.</p>
+</div>
+<div style="background:#fffbeb;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);transition:transform 0.3s;cursor:pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+<p>💰 "<span class='bold'>Kredi ve faiz hesaplayıcı</span> sayesinde finans planlamam çok kolaylaştı."</p>
+<p style="margin-top:10px;font-weight:bold;">— Elif Y.</p>
+</div>
+<div style="background:#fef6fb;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);transition:transform 0.3s;cursor:pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+<p>🧍‍♂️ "<span class='bold'>BMI ve kalori hesaplayıcı</span> ile sağlık takibim çok pratik!"</p>
+<p style="margin-top:10px;font-weight:bold;">— Merve T.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ====================== -->
+<!-- SECTION 1: Temel Matematik -->
+<!-- ====================== -->
+<h2 id="section1">🧮 Temel Matematik</h2>
+<div class="calc-grid">
+
+  <!-- 1. Toplama -->
+  <div class="calculator" id="calc1">
+    <h3>➕ Toplama</h3>
+    <p>İki sayıyı <span class="bold">toplar</span>.</p>
+    <input type="number" id="sum1" placeholder="Birinci sayı">
+    <input type="number" id="sum2" placeholder="İkinci sayı">
+    <button onclick="calculateSum()">Hesapla</button>
+    <p>Sonuç: <span id="sumResult">0</span></p>
+  </div>
+
+  <!-- 2. Çıkarma -->
+  <div class="calculator" id="calc2">
+    <h3>➖ Çıkarma</h3>
+    <p>İki sayının <span class="bold">farkını</span> bulur.</p>
+    <input type="number" id="sub1" placeholder="Birinci sayı">
+    <input type="number" id="sub2" placeholder="İkinci sayı">
+    <button onclick="calculateSub()">Hesapla</button>
+    <p>Sonuç: <span id="subResult">0</span></p>
+  </div>
+
+  <!-- 3. Çarpma -->
+  <div class="calculator" id="calc3">
+    <h3>✖️ Çarpma</h3>
+    <p>Sayıların <span class="bold">çarpımını</span> hesaplar.</p>
+    <input type="number" id="mul1" placeholder="Birinci sayı">
+    <input type="number" id="mul2" placeholder="İkinci sayı">
+    <button onclick="calculateMul()">Hesapla</button>
+    <p>Sonuç: <span id="mulResult">0</span></p>
+  </div>
+
+  <!-- 4. Bölme -->
+  <div class="calculator" id="calc4">
+    <h3>➗ Bölme</h3>
+    <p>Bir sayıyı diğerine <span class="bold">böler</span>.</p>
+    <input type="number" id="div1" placeholder="Bölünen">
+    <input type="number" id="div2" placeholder="Bölen">
+    <button onclick="calculateDiv()">Hesapla</button>
+    <p>Sonuç: <span id="divResult">0</span></p>
+  </div>
+
+  <!-- 5. Yüzde -->
+  <div class="calculator" id="calc5">
+    <h3>📊 Yüzde</h3>
+    <p>Bir sayının <span class="bold">yüzdesini</span> hesaplar.</p>
+    <input type="number" id="percent1" placeholder="Sayı">
+    <input type="number" id="percent2" placeholder="%">
+    <button onclick="calculatePercent()">Hesapla</button>
+    <p>Sonuç: <span id="percentResult">0</span></p>
+  </div>
+
+  <!-- 6. Oran -->
+  <div class="calculator" id="calc6">
+    <h3>⚖️ Oran</h3>
+    <p>İki değerin <span class="bold">oranını</span> hesaplar.</p>
+    <input type="number" id="ratio1" placeholder="Değer 1">
+    <input type="number" id="ratio2" placeholder="Değer 2">
+    <button onclick="calculateRatio()">Hesapla</button>
+    <p>Sonuç: <span id="ratioResult">0</span></p>
+  </div>
+
+  <!-- 7. Karekök -->
+  <div class="calculator" id="calc7">
+    <h3>√ Karekök</h3>
+    <p>Bir sayının <span class="bold">karekökünü</span> bulur.</p>
+    <input type="number" id="sqrt1" placeholder="Sayı">
+    <button onclick="calculateSqrt()">Hesapla</button>
+    <p>Sonuç: <span id="sqrtResult">0</span></p>
+  </div>
+
+  <!-- 8. Üs -->
+  <div class="calculator" id="calc8">
+    <h3>✴️ Üs</h3>
+    <p>Bir sayının <span class="bold">üssünü</span> hesaplar.</p>
+    <input type="number" id="pow1" placeholder="Taban">
+    <input type="number" id="pow2" placeholder="Üs">
+    <button onclick="calculatePow()">Hesapla</button>
+    <p>Sonuç: <span id="powResult">0</span></p>
+  </div>
+
+  <!-- 9. Ortalama -->
+  <div class="calculator" id="calc9">
+    <h3>📐 Ortalama</h3>
+    <p>Sayıların <span class="bold">ortalamasını</span> bulur.</p>
+    <input type="number" id="avg1" placeholder="Sayı 1">
+    <input type="number" id="avg2" placeholder="Sayı 2">
+    <button onclick="calculateAvg()">Hesapla</button>
+    <p>Sonuç: <span id="avgResult">0</span></p>
+  </div>
+
+  <!-- 10. Mod -->
+  <div class="calculator" id="calc10">
+    <h3>🌀 Mod</h3>
+    <p>Bölme işleminin <span class="bold">kalanını</span> verir.</p>
+    <input type="number" id="mod1" placeholder="Bölünen">
+    <input type="number" id="mod2" placeholder="Bölen">
+    <button onclick="calculateMod()">Hesapla</button>
+    <p>Sonuç: <span id="modResult">0</span></p>
+  </div>
+
+</div>
+
+<script>
+function calculateSum() {document.getElementById("sumResult").textContent = Number(document.getElementById("sum1").value) + Number(document.getElementById("sum2").value);}
+function calculateSub() {document.getElementById("subResult").textContent = Number(document.getElementById("sub1").value) - Number(document.getElementById("sub2").value);}
+function calculateMul() {document.getElementById("mulResult").textContent = Number(document.getElementById("mul1").value) * Number(document.getElementById("mul2").value);}
+function calculateDiv() {
+  let d2 = Number(document.getElementById("div2").value);
+  document.getElementById("divResult").textContent = d2!==0 ? Number(document.getElementById("div1").value)/d2 : "∞";
+}
+function calculatePercent() {document.getElementById("percentResult").textContent = Number(document.getElementById("percent1").value)*Number(document.getElementById("percent2").value)/100;}
+function calculateRatio() {document.getElementById("ratioResult").textContent = Number(document.getElementById("ratio1").value)/Number(document.getElementById("ratio2").value);}
+function calculateSqrt() {document.getElementById("sqrtResult").textContent = Math.sqrt(Number(document.getElementById("sqrt1").value));}
+function calculatePow() {document.getElementById("powResult").textContent = Math.pow(Number(document.getElementById("pow1").value), Number(document.getElementById("pow2").value));}
+function calculateAvg() {document.getElementById("avgResult").textContent = (Number(document.getElementById("avg1").value)+Number(document.getElementById("avg2").value))/2;}
+function calculateMod() {document.getElementById("modResult").textContent = Number(document.getElementById("mod1").value)%Number(document.getElementById("mod2").value);}
+</script>
+
+<!-- =============================== -->
+<!-- SECTION 2: Bilimsel Matematik -->
+<!-- =============================== -->
+<h2 id="section2">📈 Bilimsel Matematik</h2>
+<div class="calc-grid">
+
+  <!-- 11. Sinüs -->
+  <div class="calculator" id="calc11">
+    <h3>sin(θ)</h3>
+    <p>Açının <span class="bold">sinüsünü</span> hesaplar (derece).</p>
+    <input type="number" id="sin1" placeholder="Açı (°)">
+    <button onclick="calculateSin()">Hesapla</button>
+    <p>Sonuç: <span id="sinResult">0</span></p>
+  </div>
+
+  <!-- 12. Kosinüs -->
+  <div class="calculator" id="calc12">
+    <h3>cos(θ)</h3>
+    <p>Açının <span class="bold">kosinüsünü</span> hesaplar (derece).</p>
+    <input type="number" id="cos1" placeholder="Açı (°)">
+    <button onclick="calculateCos()">Hesapla</button>
+    <p>Sonuç: <span id="cosResult">0</span></p>
+  </div>
+
+  <!-- 13. Tanjant -->
+  <div class="calculator" id="calc13">
+    <h3>tan(θ)</h3>
+    <p>Açının <span class="bold">tanjantını</span> hesaplar (derece).</p>
+    <input type="number" id="tan1" placeholder="Açı (°)">
+    <button onclick="calculateTan()">Hesapla</button>
+    <p>Sonuç: <span id="tanResult">0</span></p>
+  </div>
+
+  <!-- 14. Logaritma -->
+  <div class="calculator" id="calc14">
+    <h3>log</h3>
+    <p>Bir sayının <span class="bold">logaritmasını</span> hesaplar.</p>
+    <input type="number" id="log1" placeholder="Sayı">
+    <button onclick="calculateLog()">Hesapla</button>
+    <p>Sonuç: <span id="logResult">0</span></p>
+  </div>
+
+  <!-- 15. Faktöriyel -->
+  <div class="calculator" id="calc15">
+    <h3>n!</h3>
+    <p>Bir sayının <span class="bold">faktöriyelini</span> hesaplar.</p>
+    <input type="number" id="fact1" placeholder="Sayı">
+    <button onclick="calculateFact()">Hesapla</button>
+    <p>Sonuç: <span id="factResult">0</span></p>
+  </div>
+
+  <!-- 16. Permütasyon -->
+  <div class="calculator" id="calc16">
+    <h3>P(n,r)</h3>
+    <p><span class="bold">Permütasyon</span> hesaplar.</p>
+    <input type="number" id="permN" placeholder="n">
+    <input type="number" id="permR" placeholder="r">
+    <button onclick="calculatePerm()">Hesapla</button>
+    <p>Sonuç: <span id="permResult">0</span></p>
+  </div>
+
+  <!-- 17. Kombinasyon -->
+  <div class="calculator" id="calc17">
+    <h3>C(n,r)</h3>
+    <p><span class="bold">Kombinasyon</span> hesaplar.</p>
+    <input type="number" id="combN" placeholder="n">
+    <input type="number" id="combR" placeholder="r">
+    <button onclick="calculateComb()">Hesapla</button>
+    <p>Sonuç: <span id="combResult">0</span></p>
+  </div>
+
+  <!-- 18. Radyan / Derece -->
+  <div class="calculator" id="calc18">
+    <h3>Radyan ↔ Derece</h3>
+    <p>Dereceyi <span class="bold">radyana</span> ve tersi.</p>
+    <input type="number" id="angle1" placeholder="Açı">
+    <select id="angleType">
+      <option value="deg2rad">Derece → Radyan</option>
+      <option value="rad2deg">Radyan → Derece</option>
+    </select>
+    <button onclick="calculateAngle()">Hesapla</button>
+    <p>Sonuç: <span id="angleResult">0</span></p>
+  </div>
+
+  <!-- 19. Bilimsel Notasyon -->
+  <div class="calculator" id="calc19">
+    <h3>Bilimsel Notasyon</h3>
+    <p>Sayıyı <span class="bold">bilimsel notasyona</span> çevirir.</p>
+    <input type="number" id="sci1" placeholder="Sayı">
+    <button onclick="calculateSci()">Hesapla</button>
+    <p>Sonuç: <span id="sciResult">0</span></p>
+  </div>
+
+  <!-- 20. Lineer Denklem -->
+  <div class="calculator" id="calc20">
+    <h3>Lineer Denklem</h3>
+    <p>ax + b = 0 şeklinde <span class="bold">denklem çözer</span>.</p>
+    <input type="number" id="eqA" placeholder="a">
+    <input type="number" id="eqB" placeholder="b">
+    <button onclick="calculateLinear()">Hesapla</button>
+    <p>Sonuç: <span id="eqResult">0</span></p>
+  </div>
+
+</div>
+
+<script>
+function calculateSin(){document.getElementById("sinResult").textContent = Math.sin(Number(document.getElementById("sin1").value)*Math.PI/180);}
+function calculateCos(){document.getElementById("cosResult").textContent = Math.cos(Number(document.getElementById("cos1").value)*Math.PI/180);}
+function calculateTan(){document.getElementById("tanResult").textContent = Math.tan(Number(document.getElementById("tan1").value)*Math.PI/180);}
+function calculateLog(){document.getElementById("logResult").textContent = Math.log10(Number(document.getElementById("log1").value));}
+function calculateFact(){
+  let n = Number(document.getElementById("fact1").value), f=1;
+  for(let i=2;i<=n;i++){f*=i;}
+  document.getElementById("factResult").textContent=f;
+}
+function calculatePerm(){
+  let n=Number(document.getElementById("permN").value), r=Number(document.getElementById("permR").value), res=1;
+  for(let i=n;i>n-r;i--){res*=i;}
+  document.getElementById("permResult").textContent=res;
+}
+function calculateComb(){
+  let n=Number(document.getElementById("combN").value), r=Number(document.getElementById("combR").value), res=1;
+  for(let i=n;i>n-r;i--){res*=i;}
+  for(let i=1;i<=r;i++){res/=i;}
+  document.getElementById("combResult").textContent=res;
+}
+function calculateAngle(){
+  let val=Number(document.getElementById("angle1").value);
+  let type=document.getElementById("angleType").value;
+  document.getElementById("angleResult").textContent = type==="deg2rad" ? val*Math.PI/180 : val*180/Math.PI;
+}
+function calculateSci(){document.getElementById("sciResult").textContent = Number(document.getElementById("sci1").value).toExponential();}
+function calculateLinear(){
+  let a=Number(document.getElementById("eqA").value), b=Number(document.getElementById("eqB").value);
+  document.getElementById("eqResult").textContent = a!==0 ? (-b/a) : "∞";
+}
+</script>
+
+<!-- ====================== -->
+<!-- SECTION 3: Finans -->
+<!-- ====================== -->
+<h2 id="section3">💰 Finans</h2>
+<div class="calc-grid">
+
+  <!-- 21. Kredi Taksit -->
+  <div class="calculator" id="calc21">
+    <h3>💳 Kredi Taksit</h3>
+    <p>Kredi tutarının <span class="bold">aylık taksitini</span hesaplar.</p>
+    <input type="number" id="loanAmount" placeholder="Kredi Tutarı">
+    <input type="number" id="loanRate" placeholder="Aylık Faiz (%)">
+    <input type="number" id="loanTerm" placeholder="Taksit Sayısı">
+    <button onclick="calculateLoan()">Hesapla</button>
+    <p>Sonuç: <span id="loanResult">0</span></p>
+  </div>
+
+  <!-- 22. Faiz -->
+  <div class="calculator" id="calc22">
+    <h3>📈 Faiz</h3>
+    <p>Belirli bir süredeki <span class="bold">basit faizi</span> hesaplar.</p>
+    <input type="number" id="simplePrincipal" placeholder="Ana Para">
+    <input type="number" id="simpleRate" placeholder="Faiz (%)">
+    <input type="number" id="simpleTime" placeholder="Süre (yıl)">
+    <button onclick="calculateSimpleInterest()">Hesapla</button>
+    <p>Sonuç: <span id="simpleInterestResult">0</span></p>
+  </div>
+
+  <!-- 23. Bileşik Faiz -->
+  <div class="calculator" id="calc23">
+    <h3>📊 Bileşik Faiz</h3>
+    <p>Bileşik faiz ile <span class="bold">yatırım büyümesini</span> hesaplar.</p>
+    <input type="number" id="compoundPrincipal" placeholder="Ana Para">
+    <input type="number" id="compoundRate" placeholder="Faiz (%)">
+    <input type="number" id="compoundTime" placeholder="Yıl">
+    <input type="number" id="compoundFreq" placeholder="Yılda Kaç Kez">
+    <button onclick="calculateCompound()">Hesapla</button>
+    <p>Sonuç: <span id="compoundResult">0</span></p>
+  </div>
+
+  <!-- 24. Yatırım Getirisi -->
+  <div class="calculator" id="calc24">
+    <h3>💹 Yatırım Getirisi</h3>
+    <p>Yatırımın <span class="bold">getirisini (%)</span> hesaplar.</p>
+    <input type="number" id="investmentInitial" placeholder="Başlangıç Tutarı">
+    <input type="number" id="investmentFinal" placeholder="Bitiş Tutarı">
+    <button onclick="calculateROI()">Hesapla</button>
+    <p>Sonuç: <span id="roiResult">0</span> %</p>
+  </div>
+
+  <!-- 25. Birikim -->
+  <div class="calculator" id="calc25">
+    <h3>💰 Birikim</h3>
+    <p>Düzenli ödeme ile <span class="bold">toplam birikimi</span> hesaplar.</p>
+    <input type="number" id="savingAmount" placeholder="Aylık Tutar">
+    <input type="number" id="savingRate" placeholder="Faiz (%)">
+    <input type="number" id="savingMonths" placeholder="Ay">
+    <button onclick="calculateSaving()">Hesapla</button>
+    <p>Sonuç: <span id="savingResult">0</span></p>
+  </div>
+
+  <!-- 26. Enflasyon -->
+  <div class="calculator" id="calc26">
+    <h3>📉 Enflasyon</h3>
+    <p>Paranın <span class="bold">gerçek değer kaybını</span> hesaplar.</p>
+    <input type="number" id="inflationValue" placeholder="Başlangıç Tutarı">
+    <input type="number" id="inflationRate" placeholder="Enflasyon (%)">
+    <input type="number" id="inflationYears" placeholder="Yıl">
+    <button onclick="calculateInflation()">Hesapla</button>
+    <p>Sonuç: <span id="inflationResult">0</span></p>
+  </div>
+
+  <!-- 27. Net Maaş -->
+  <div class="calculator" id="calc27">
+    <h3>💵 Net Maaş</h3>
+    <p>Brüt maaştan <span class="bold">vergileri çıkararak net maaşı</span> hesaplar.</p>
+    <input type="number" id="grossSalary" placeholder="Brüt Maaş">
+    <input type="number" id="taxRate" placeholder="Vergi (%)">
+    <button onclick="calculateNetSalary()">Hesapla</button>
+    <p>Sonuç: <span id="netSalaryResult">0</span></p>
+  </div>
+
+  <!-- 28. Vergi -->
+  <div class="calculator" id="calc28">
+    <h3>🧾 Vergi</h3>
+    <p>Bir gelir üzerinden <span class="bold">vergi miktarını</span> hesaplar.</p>
+    <input type="number" id="taxIncome" placeholder="Gelir">
+    <input type="number" id="taxPercent" placeholder="Vergi (%)">
+    <button onclick="calculateTax()">Hesapla</button>
+    <p>Sonuç: <span id="taxResult">0</span></p>
+  </div>
+
+  <!-- 29. Döviz -->
+  <div class="calculator" id="calc29">
+    <h3>💱 Döviz</h3>
+    <p>Birim döviz cinsinden <span class="bold">tutarı dönüştürür</span>.</p>
+    <input type="number" id="currencyAmount" placeholder="Tutar">
+    <input type="number" id="currencyRate" placeholder="Kur">
+    <button onclick="calculateCurrency()">Hesapla</button>
+    <p>Sonuç: <span id="currencyResult">0</span></p>
+  </div>
+
+  <!-- 30. Kredi Kartı Borç -->
+  <div class="calculator" id="calc30">
+    <h3>💳 Kredi Kartı Borç</h3>
+    <p>Kredi kartı borcunun <span class="bold">aylık ödemesini</span> hesaplar.</p>
+    <input type="number" id="ccDebt" placeholder="Borç Tutarı">
+    <input type="number" id="ccRate" placeholder="Aylık Faiz (%)">
+    <input type="number" id="ccTerm" placeholder="Ay">
+    <button onclick="calculateCC()">Hesapla</button>
+    <p>Sonuç: <span id="ccResult">0</span></p>
+  </div>
+
+</div>
+
+<script>
+function calculateLoan(){
+  let P=Number(document.getElementById("loanAmount").value);
+  let r=Number(document.getElementById("loanRate").value)/100;
+  let n=Number(document.getElementById("loanTerm").value);
+  let M=n>0 ? P*r/(1-Math.pow(1+r,-n)) : 0;
+  document.getElementById("loanResult").textContent = M.toFixed(2);
+}
+function calculateSimpleInterest(){
+  let P=Number(document.getElementById("simplePrincipal").value);
+  let r=Number(document.getElementById("simpleRate").value)/100;
+  let t=Number(document.getElementById("simpleTime").value);
+  document.getElementById("simpleInterestResult").textContent = (P*r*t).toFixed(2);
+}
+function calculateCompound(){
+  let P=Number(document.getElementById("compoundPrincipal").value);
+  let r=Number(document.getElementById("compoundRate").value)/100;
+  let t=Number(document.getElementById("compoundTime").value);
+  let f=Number(document.getElementById("compoundFreq").value);
+  let A=P*Math.pow(1+r/f,f*t);
+  document.getElementById("compoundResult").textContent = A.toFixed(2);
+}
+function calculateROI(){
+  let start=Number(document.getElementById("investmentInitial").value);
+  let end=Number(document.getElementById("investmentFinal").value);
+  document.getElementById("roiResult").textContent = (((end-start)/start)*100).toFixed(2);
+}
+function calculateSaving(){
+  let amt=Number(document.getElementById("savingAmount").value);
+  let r=Number(document.getElementById("savingRate").value)/100;
+  let n=Number(document.getElementById("savingMonths").value);
+  let total = amt*((Math.pow(1+r/12,n)-1)/(r/12));
+  document.getElementById("savingResult").textContent = total.toFixed(2);
+}
+function calculateInflation(){
+  let val=Number(document.getElementById("inflationValue").value);
+  let r=Number(document.getElementById("inflationRate").value)/100;
+  let t=Number(document.getElementById("inflationYears").value);
+  document.getElementById("inflationResult").textContent = (val/Math.pow(1+r,t)).toFixed(2);
+}
+function calculateNetSalary(){
+  let gross=Number(document.getElementById("grossSalary").value);
+  let tax=Number(document.getElementById("taxRate").value)/100;
+  document.getElementById("netSalaryResult").textContent = (gross*(1-tax)).toFixed(2);
+}
+function calculateTax(){
+  let income=Number(document.getElementById("taxIncome").value);
+  let rate=Number(document.getElementById("taxPercent").value)/100;
+  document.getElementById("taxResult").textContent = (income*rate).toFixed(2);
+}
+function calculateCurrency(){
+  let amt=Number(document.getElementById("currencyAmount").value);
+  let rate=Number(document.getElementById("currencyRate").value);
+  document.getElementById("currencyResult").textContent = (amt*rate).toFixed(2);
+}
+function calculateCC(){
+  let P=Number(document.getElementById("ccDebt").value);
+  let r=Number(document.getElementById("ccRate").value)/100;
+  let n=Number(document.getElementById("ccTerm").value);
+  let M=n>0 ? P*r/(1-Math.pow(1+r,-n)) : 0;
+  document.getElementById("ccResult").textContent = M.toFixed(2);
+}
+</script>
+
+<!-- ====================== -->
+<!-- SECTION 4: Sağlık & Fitness -->
+<!-- ====================== -->
+<h2 id="section4">🧍‍♂️ Sağlık & Fitness</h2>
+<div class="calc-grid">
+
+  <!-- 31. BMI -->
+  <div class="calculator" id="calc31">
+    <h3>⚖️ BMI</h3>
+    <p>Vücut Kitle İndeksinizi (BMI) hesaplar.</p>
+    <input type="number" id="bmiWeight" placeholder="Kilo (kg)">
+    <input type="number" id="bmiHeight" placeholder="Boy (m)">
+    <button onclick="calculateBMI()">Hesapla</button>
+    <p>Sonuç: <span id="bmiResult">0</span></p>
+  </div>
+
+  <!-- 32. Kalori -->
+  <div class="calculator" id="calc32">
+    <h3>🔥 Kalori İhtiyacı</h3>
+    <p>Günlük kalori ihtiyacınızı tahmini olarak hesaplar.</p>
+    <input type="number" id="calWeight" placeholder="Kilo (kg)">
+    <input type="number" id="calHeight" placeholder="Boy (cm)">
+    <input type="number" id="calAge" placeholder="Yaş">
+    <input type="number" id="calActivity" placeholder="Aktivite Faktörü (1.2-1.9)">
+    <button onclick="calculateCalories()">Hesapla</button>
+    <p>Sonuç: <span id="calResult">0</span> kcal</p>
+  </div>
+
+  <!-- 33. Vücut Yağı -->
+  <div class="calculator" id="calc33">
+    <h3>🧴 Vücut Yağı</h3>
+    <p>Vücut yağ oranınızı tahmini olarak hesaplar.</p>
+    <input type="number" id="fatWeight" placeholder="Kilo (kg)">
+    <input type="number" id="fatWaist" placeholder="Bel Çevresi (cm)">
+    <input type="number" id="fatNeck" placeholder="Boyun (cm)">
+    <input type="number" id="fatHeight" placeholder="Boy (cm)">
+    <button onclick="calculateBodyFat()">Hesapla</button>
+    <p>Sonuç: <span id="fatResult">0</span> %</p>
+  </div>
+
+  <!-- 34. Su İhtiyacı -->
+  <div class="calculator" id="calc34">
+    <h3>💧 Su İhtiyacı</h3>
+    <p>Günlük su ihtiyacınızı hesaplar.</p>
+    <input type="number" id="waterWeight" placeholder="Kilo (kg)">
+    <button onclick="calculateWater()">Hesapla</button>
+    <p>Sonuç: <span id="waterResult">0</span> L</p>
+  </div>
+
+  <!-- 35. Nabız -->
+  <div class="calculator" id="calc35">
+    <h3>❤️ Nabız</h3>
+    <p>Maksimum ve hedef nabzınızı hesaplar.</p>
+    <input type="number" id="pulseAge" placeholder="Yaş">
+    <button onclick="calculatePulse()">Hesapla</button>
+    <p>Sonuç: Maksimum <span id="pulseMax">0</span>, Hedef <span id="pulseTarget">0</span></p>
+  </div>
+
+  <!-- 36. Adım / Kalori -->
+  <div class="calculator" id="calc36">
+    <h3>👟 Adım & Kalori</h3>
+    <p>Yürüyüş mesafesi ve kalori yakımı.</p>
+    <input type="number" id="stepsCount" placeholder="Adım Sayısı">
+    <input type="number" id="strideLength" placeholder="Adım Uzunluğu (m)">
+    <input type="number" id="weightForSteps" placeholder="Kilo (kg)">
+    <button onclick="calculateStepsCalories()">Hesapla</button>
+    <p>Sonuç: <span id="stepsResult">0</span> kcal</p>
+  </div>
+
+  <!-- 37. Yaş -->
+  <div class="calculator" id="calc37">
+    <h3>🎂 Yaş Hesaplama</h3>
+    <p>Doğum tarihinizden yaşınızı hesaplar.</p>
+    <input type="date" id="birthDate">
+    <button onclick="calculateAge()">Hesapla</button>
+    <p>Sonuç: <span id="ageResult">0</span> yaş</p>
+  </div>
+
+  <!-- 38. Uyku Döngüsü -->
+  <div class="calculator" id="calc38">
+    <h3>😴 Uyku Döngüsü</h3>
+    <p>Uyandığınızda optimal uykuyu hesaplar.</p>
+    <input type="time" id="sleepTime">
+    <button onclick="calculateSleep()">Hesapla</button>
+    <p>Sonuç: <span id="sleepResult">0</span></p>
+  </div>
+
+  <!-- 39. Gebelik Haftası -->
+  <div class="calculator" id="calc39">
+    <h3>🤰 Gebelik Haftası</h3>
+    <p>Son adet tarihine göre gebelik haftasını hesaplar.</p>
+    <input type="date" id="lmpDate">
+    <button onclick="calculatePregnancy()">Hesapla</button>
+    <p>Sonuç: <span id="pregnancyResult">0</span> hafta</p>
+  </div>
+
+  <!-- 40. Vücut Ölçü Takibi -->
+  <div class="calculator" id="calc40">
+    <h3>📏 Vücut Ölçü Takibi</h3>
+    <p>Bel, göğüs ve kalça ölçülerinizi takip eder.</p>
+    <input type="number" id="measureWaist" placeholder="Bel (cm)">
+    <input type="number" id="measureChest" placeholder="Göğüs (cm)">
+    <input type="number" id="measureHip" placeholder="Kalça (cm)">
+    <button onclick="trackMeasurements()">Kaydet</button>
+    <p>Sonuç: <span id="measureResult">-</span></p>
+  </div>
+
+</div>
+
+<script>
+function calculateBMI(){
+  let w=Number(document.getElementById("bmiWeight").value);
+  let h=Number(document.getElementById("bmiHeight").value);
+  document.getElementById("bmiResult").textContent = (w/(h*h)).toFixed(2);
+}
+function calculateCalories(){
+  let w=Number(document.getElementById("calWeight").value);
+  let h=Number(document.getElementById("calHeight").value);
+  let age=Number(document.getElementById("calAge").value);
+  let factor=Number(document.getElementById("calActivity").value);
+  let bmr = 10*w + 6.25*h - 5*age + 5; // Mifflin-St Jeor (erkek örnek)
+  document.getElementById("calResult").textContent = (bmr*factor).toFixed(0);
+}
+function calculateBodyFat(){
+  let w=Number(document.getElementById("fatWeight").value);
+  let waist=Number(document.getElementById("fatWaist").value);
+  let neck=Number(document.getElementById("fatNeck").value);
+  let h=Number(document.getElementById("fatHeight").value);
+  let bodyFat = 495/(1.0324-0.19077*Math.log10(waist-neck)+0.15456*Math.log10(h))-450; // Erkek örnek
+  document.getElementById("fatResult").textContent = bodyFat.toFixed(2);
+}
+function calculateWater(){
+  let w=Number(document.getElementById("waterWeight").value);
+  document.getElementById("waterResult").textContent = (w*0.035).toFixed(2);
+}
+function calculatePulse(){
+  let age=Number(document.getElementById("pulseAge").value);
+  document.getElementById("pulseMax").textContent = 220-age;
+  document.getElementById("pulseTarget").textContent = Math.round((220-age)*0.7)+"-"+Math.round((220-age)*0.85);
+}
+function calculateStepsCalories(){
+  let steps=Number(document.getElementById("stepsCount").value);
+  let stride=Number(document.getElementById("strideLength").value);
+  let w=Number(document.getElementById("weightForSteps").value);
+  let distance=steps*stride/1000;
+  let calories=distance*w*1.036;
+  document.getElementById("stepsResult").textContent = calories.toFixed(2);
+}
+function calculateAge(){
+  let birth=new Date(document.getElementById("birthDate").value);
+  let today=new Date();
+  let age=today.getFullYear()-birth.getFullYear();
+  if(today.getMonth()<birth.getMonth() || (today.getMonth()==birth.getMonth() && today.getDate()<birth.getDate())) age--;
+  document.getElementById("ageResult").textContent = age;
+}
+function calculateSleep(){
+  let sleep=document.getElementById("sleepTime").value;
+  if(!sleep){document.getElementById("sleepResult").textContent="00:00"; return;}
+  let [h,m]=sleep.split(":").map(Number);
+  let cycles=6.5*60; // örnek 6.5 saat uyku
+  let date=new Date(); date.setHours(h,m,0); date.setMinutes(date.getMinutes()+cycles);
+  document.getElementById("sleepResult").textContent = date.getHours()+":"+date.getMinutes().toString().padStart(2,"0");
+}
+function calculatePregnancy(){
+  let lmp=new Date(document.getElementById("lmpDate").value);
+  let today=new Date();
+  let diff=Math.floor((today-lmp)/(1000*60*60*24*7));
+  document.getElementById("pregnancyResult").textContent = diff;
+}
+function trackMeasurements(){
+  let w=document.getElementById("measureWaist").value;
+  let c=document.getElementById("measureChest").value;
+  let h=document.getElementById("measureHip").value;
+  document.getElementById("measureResult").textContent = `Bel:${w}cm, Göğüs:${c}cm, Kalça:${h}cm`;
+}
+</script>
+
+<!-- ====================== -->
+<!-- SECTION 5: Eğitim -->
+<!-- ====================== -->
+<h2 id="section5">📚 Eğitim</h2>
+<div class="calc-grid">
+
+  <!-- 41. Not Ortalaması -->
+  <div class="calculator" id="calc41">
+    <h3>📊 Not Ortalaması</h3>
+    <p>Notlarınızın <span class="bold">ortalamasını</span> hesaplar.</p>
+    <input type="number" id="grade1" placeholder="Not 1">
+    <input type="number" id="grade2" placeholder="Not 2">
+    <input type="number" id="grade3" placeholder="Not 3">
+    <button onclick="calculateAverageGrade()">Hesapla</button>
+    <p>Sonuç: <span id="avgGradeResult">0</span></p>
+  </div>
+
+  <!-- 42. Sınav Puanı -->
+  <div class="calculator" id="calc42">
+    <h3>📝 Sınav Puanı</h3>
+    <p>Toplam doğru ve yanlış sayısına göre <span class="bold">puanınızı</span> hesaplar.</p>
+    <input type="number" id="correct" placeholder="Doğru Sayısı">
+    <input type="number" id="wrong" placeholder="Yanlış Sayısı">
+    <input type="number" id="total" placeholder="Toplam Soru">
+    <button onclick="calculateExamScore()">Hesapla</button>
+    <p>Sonuç: <span id="examScoreResult">0</span></p>
+  </div>
+
+  <!-- 43. Yüzdelik Dilim -->
+  <div class="calculator" id="calc43">
+    <h3>📈 Yüzdelik Dilim</h3>
+    <p>Bir sınavdaki <span class="bold">yüzdelik diliminizi</span> hesaplar.</p>
+    <input type="number" id="rank" placeholder="Sıra">
+    <input type="number" id="totalStudents" placeholder="Toplam Öğrenci">
+    <button onclick="calculatePercentile()">Hesapla</button>
+    <p>Sonuç: <span id="percentileResult">0</span>%</p>
+  </div>
+
+  <!-- 44. Zaman / Soru -->
+  <div class="calculator" id="calc44">
+    <h3>⏱ Zaman / Soru</h3>
+    <p>Sınav süresini ve soru sayısını kullanarak <span class="bold">soru başına süre</span>yi hesaplar.</p>
+    <input type="number" id="examTime" placeholder="Toplam Süre (dk)">
+    <input type="number" id="questionCount" placeholder="Soru Sayısı">
+    <button onclick="calculateTimePerQuestion()">Hesapla</button>
+    <p>Sonuç: <span id="timePerQuestionResult">0</span> dk/soru</p>
+  </div>
+
+  <!-- 45. Not Yükseltme -->
+  <div class="calculator" id="calc45">
+    <h3>📈 Not Yükseltme</h3>
+    <p>Hedef notunuza ulaşmak için gereken puanı hesaplar.</p>
+    <input type="number" id="currentGrade" placeholder="Mevcut Not">
+    <input type="number" id="targetGrade" placeholder="Hedef Not">
+    <input type="number" id="remainingWeight" placeholder="Kalan Sınavın Yüzdesi">
+    <button onclick="calculateNeededScore()">Hesapla</button>
+    <p>Sonuç: <span id="neededScoreResult">0</span></p>
+  </div>
+
+  <!-- 46. Sınav Performans -->
+  <div class="calculator" id="calc46">
+    <h3>🏆 Sınav Performans</h3>
+    <p>Sınavdan aldığınız puanı ve ortalamayı kullanarak performansı hesaplar.</p>
+    <input type="number" id="examScore" placeholder="Sınav Puanı">
+    <input type="number" id="classAvg" placeholder="Sınıf Ortalaması">
+    <button onclick="calculatePerformance()">Hesapla</button>
+    <p>Sonuç: <span id="performanceResult">0</span></p>
+  </div>
+
+  <!-- 47. Ortalama Artış -->
+  <div class="calculator" id="calc47">
+    <h3>🔺 Ortalama Artış</h3>
+    <p>Yeni notlar ile ortalamanızın <span class="bold">artışını</span> hesaplar.</p>
+    <input type="number" id="oldAvg" placeholder="Eski Ortalama">
+    <input type="number" id="newGradesAvg" placeholder="Yeni Notların Ortalaması">
+    <input type="number" id="weight" placeholder="Yeni Notların Ağırlığı">
+    <button onclick="calculateAvgIncrease()">Hesapla</button>
+    <p>Sonuç: <span id="avgIncreaseResult">0</span></p>
+  </div>
+
+  <!-- 48. Kredi Hesaplayıcı (Eğitim) -->
+  <div class="calculator" id="calc48">
+    <h3>💳 Eğitim Kredisi</h3>
+    <p>Öğrenci kredisi geri ödemesini hesaplar.</p>
+    <input type="number" id="eduLoanAmount" placeholder="Kredi Miktarı">
+    <input type="number" id="eduLoanRate" placeholder="Faiz (%)">
+    <input type="number" id="eduLoanTerm" placeholder="Vade (ay)">
+    <button onclick="calculateEduLoan()">Hesapla</button>
+    <p>Sonuç: <span id="eduLoanResult">0</span></p>
+  </div>
+
+  <!-- 49. Katkı Puanı -->
+  <div class="calculator" id="calc49">
+    <h3>➕ Katkı Puanı</h3>
+    <p>Ek puan ekleyerek <span class="bold">son not</span>u hesaplar.</p>
+    <input type="number" id="baseScore" placeholder="Mevcut Puan">
+    <input type="number" id="bonusScore" placeholder="Katkı Puanı">
+    <button onclick="calculateBonus()">Hesapla</button>
+    <p>Sonuç: <span id="bonusResult">0</span></p>
+  </div>
+
+  <!-- 50. Final Gerekli Not -->
+  <div class="calculator" id="calc50">
+    <h3>🎯 Final Gerekli Not</h3>
+    <p>Hedef ortalamayı tutturmak için final sınavından almanız gereken notu hesaplar.</p>
+    <input type="number" id="currentAvg" placeholder="Mevcut Ortalama">
+    <input type="number" id="desiredAvg" placeholder="Hedef Ortalama">
+    <input type="number" id="finalWeight" placeholder="Final Yüzdesi">
+    <button onclick="calculateFinalNeeded()">Hesapla</button>
+    <p>Sonuç: <span id="finalNeededResult">0</span></p>
+  </div>
+
+</div>
+
+<script>
+function calculateAverageGrade(){
+  let g1=Number(document.getElementById("grade1").value);
+  let g2=Number(document.getElementById("grade2").value);
+  let g3=Number(document.getElementById("grade3").value);
+  document.getElementById("avgGradeResult").textContent = ((g1+g2+g3)/3).toFixed(2);
+}
+function calculateExamScore(){
+  let c=Number(document.getElementById("correct").value);
+  let w=Number(document.getElementById("wrong").value);
+  let t=Number(document.getElementById("total").value);
+  let score = Math.max(0, (c - w*0.25)/t*100);
+  document.getElementById("examScoreResult").textContent = score.toFixed(2);
+}
+function calculatePercentile(){
+  let rank=Number(document.getElementById("rank").value);
+  let total=Number(document.getElementById("totalStudents").value);
+  let percentile = ((total-rank)/total*100);
+  document.getElementById("percentileResult").textContent = percentile.toFixed(2);
+}
+function calculateTimePerQuestion(){
+  let time=Number(document.getElementById("examTime").value);
+  let questions=Number(document.getElementById("questionCount").value);
+  document.getElementById("timePerQuestionResult").textContent = (time/questions).toFixed(2);
+}
+function calculateNeededScore(){
+  let current=Number(document.getElementById("currentGrade").value);
+  let target=Number(document.getElementById("targetGrade").value);
+  let weight=Number(document.getElementById("remainingWeight").value)/100;
+  let needed = (target - current*(1-weight))/weight;
+  document.getElementById("neededScoreResult").textContent = needed.toFixed(2);
+}
+function calculatePerformance(){
+  let score=Number(document.getElementById("examScore").value);
+  let avg=Number(document.getElementById("classAvg").value);
+  let perf = ((score-avg)/avg*100);
+  document.getElementById("performanceResult").textContent = perf.toFixed(2) + "%";
+}
+function calculateAvgIncrease(){
+  let oldAvg=Number(document.getElementById("oldAvg").value);
+  let newAvg=Number(document.getElementById("newGradesAvg").value);
+  let weight=Number(document.getElementById("weight").value);
+  let result = (oldAvg*(1-weight)+newAvg*weight);
+  document.getElementById("avgIncreaseResult").textContent = result.toFixed(2);
+}
+function calculateEduLoan(){
+  let P=Number(document.getElementById("eduLoanAmount").value);
+  let r=Number(document.getElementById("eduLoanRate").value)/100/12;
+  let n=Number(document.getElementById("eduLoanTerm").value);
+  let payment = (P*r)/(1-Math.pow(1+r,-n));
+  document.getElementById("eduLoanResult").textContent = payment.toFixed(2);
+}
+function calculateBonus(){
+  let base=Number(document.getElementById("baseScore").value);
+  let bonus=Number(document.getElementById("bonusScore").value);
+  document.getElementById("bonusResult").textContent = (base+bonus).toFixed(2);
+}
+function calculateFinalNeeded(){
+  let current=Number(document.getElementById("currentAvg").value);
+  let desired=Number(document.getElementById("desiredAvg").value);
+  let weight=Number(document.getElementById("finalWeight").value)/100;
+  let needed = (desired - current*(1-weight))/weight;
+  document.getElementById("finalNeededResult").textContent = needed.toFixed(2);
+}
+</script>
+
+<!-- ====================== -->
+<!-- SECTION 6: Mühendislik & Fizik -->
+<!-- ====================== -->
+<h2 id="section6">⚙️ Mühendislik & Fizik</h2>
+<div class="calc-grid">
+
+  <!-- 51. Hız -->
+  <div class="calculator" id="calc51">
+    <h3>🏎 Hız</h3>
+    <p>Mesafe ve zamanı kullanarak <span class="bold">hızı</span> hesaplar.</p>
+    <input type="number" id="distance" placeholder="Mesafe (km)">
+    <input type="number" id="time" placeholder="Zaman (saat)">
+    <button onclick="calculateSpeed()">Hesapla</button>
+    <p>Sonuç: <span id="speedResult">0</span> km/s</p>
+  </div>
+
+  <!-- 52. İvme -->
+  <div class="calculator" id="calc52">
+    <h3>⚡ İvme</h3>
+    <p>Başlangıç ve son hız ile zamanı kullanarak <span class="bold">ivmeyi</span> hesaplar.</p>
+    <input type="number" id="v0" placeholder="Başlangıç Hızı (m/s)">
+    <input type="number" id="v" placeholder="Son Hız (m/s)">
+    <input type="number" id="t" placeholder="Zaman (s)">
+    <button onclick="calculateAcceleration()">Hesapla</button>
+    <p>Sonuç: <span id="accResult">0</span> m/s²</p>
+  </div>
+
+  <!-- 53. Kuvvet -->
+  <div class="calculator" id="calc53">
+    <h3>💪 Kuvvet</h3>
+    <p>Kütle ve ivmeyi kullanarak <span class="bold">kuvveti</span> hesaplar.</p>
+    <input type="number" id="mass" placeholder="Kütle (kg)">
+    <input type="number" id="acceleration" placeholder="İvme (m/s²)">
+    <button onclick="calculateForce()">Hesapla</button>
+    <p>Sonuç: <span id="forceResult">0</span> N</p>
+  </div>
+
+  <!-- 54. Enerji -->
+  <div class="calculator" id="calc54">
+    <h3>⚡ Enerji</h3>
+    <p>Kinetik enerji için kütle ve hız, potansiyel enerji için kütle ve yükseklik.</p>
+    <input type="number" id="energyMass" placeholder="Kütle (kg)">
+    <input type="number" id="energyVelocity" placeholder="Hız (m/s)">
+    <input type="number" id="energyHeight" placeholder="Yükseklik (m)">
+    <button onclick="calculateEnergy()">Hesapla</button>
+    <p>Sonuç: <span id="energyResult">0</span> J</p>
+  </div>
+
+  <!-- 55. Yoğunluk -->
+  <div class="calculator" id="calc55">
+    <h3>🧪 Yoğunluk</h3>
+    <p>Bir cismin kütle ve hacmini kullanarak <span class="bold">yoğunluğunu</span> hesaplar.</p>
+    <input type="number" id="massDensity" placeholder="Kütle (kg)">
+    <input type="number" id="volumeDensity" placeholder="Hacim (m³)">
+    <button onclick="calculateDensity()">Hesapla</button>
+    <p>Sonuç: <span id="densityResult">0</span> kg/m³</p>
+  </div>
+
+  <!-- 56. Basınç -->
+  <div class="calculator" id="calc56">
+    <h3>⚖️ Basınç</h3>
+    <p>Kuvvet ve alanı kullanarak <span class="bold">basıncı</span> hesaplar.</p>
+    <input type="number" id="forcePressure" placeholder="Kuvvet (N)">
+    <input type="number" id="area" placeholder="Alan (m²)">
+    <button onclick="calculatePressure()">Hesapla</button>
+    <p>Sonuç: <span id="pressureResult">0</span> Pa</p>
+  </div>
+
+  <!-- 57. Ohm Kanunu -->
+  <div class="calculator" id="calc57">
+    <h3>🔌 Ohm Kanunu</h3>
+    <p>Akım, gerilim ve direnci hesaplar.</p>
+    <input type="number" id="voltage" placeholder="Gerilim (V)">
+    <input type="number" id="resistance" placeholder="Direnç (Ω)">
+    <button onclick="calculateCurrent()">Hesapla</button>
+    <p>Sonuç: <span id="currentResult">0</span> A</p>
+  </div>
+
+  <!-- 58. Elektrik Gücü -->
+  <div class="calculator" id="calc58">
+    <h3>⚡ Elektrik Gücü</h3>
+    <p>Gerilim ve akımı kullanarak <span class="bold">gücü</span> hesaplar.</p>
+    <input type="number" id="voltagePower" placeholder="Gerilim (V)">
+    <input type="number" id="currentPower" placeholder="Akım (A)">
+    <button onclick="calculateElectricPower()">Hesapla</button>
+    <p>Sonuç: <span id="powerResult">0</span> W</p>
+  </div>
+
+  <!-- 59. Dalga Boyu -->
+  <div class="calculator" id="calc59">
+    <h3>🌊 Dalga Boyu</h3>
+    <p>Hız ve frekansı kullanarak <span class="bold">dalga boyunu</span> hesaplar.</p>
+    <input type="number" id="waveSpeed" placeholder="Hız (m/s)">
+    <input type="number" id="waveFreq" placeholder="Frekans (Hz)">
+    <button onclick="calculateWavelength()">Hesapla</button>
+    <p>Sonuç: <span id="wavelengthResult">0</span> m</p>
+  </div>
+
+  <!-- 60. Isı Enerjisi -->
+  <div class="calculator" id="calc60">
+    <h3>🔥 Isı Enerjisi</h3>
+    <p>Madde kütle, özgül ısı ve sıcaklık değişimini kullanarak <span class="bold">ısı enerjisini</span> hesaplar.</p>
+    <input type="number" id="heatMass" placeholder="Kütle (kg)">
+    <input type="number" id="specificHeat" placeholder="Özgül Isı (J/kg°C)">
+    <input type="number" id="tempChange" placeholder="Sıcaklık Değişimi (°C)">
+    <button onclick="calculateHeat()">Hesapla</button>
+    <p>Sonuç: <span id="heatResult">0</span> J</p>
+  </div>
+
+</div>
+
+<script>
+function calculateSpeed(){
+  let d=Number(document.getElementById("distance").value);
+  let t=Number(document.getElementById("time").value);
+  document.getElementById("speedResult").textContent = (d/t).toFixed(2);
+}
+function calculateAcceleration(){
+  let v0=Number(document.getElementById("v0").value);
+  let v=Number(document.getElementById("v").value);
+  let t=Number(document.getElementById("t").value);
+  document.getElementById("accResult").textContent = ((v-v0)/t).toFixed(2);
+}
+function calculateForce(){
+  let m=Number(document.getElementById("mass").value);
+  let a=Number(document.getElementById("acceleration").value);
+  document.getElementById("forceResult").textContent = (m*a).toFixed(2);
+}
+function calculateEnergy(){
+  let m=Number(document.getElementById("energyMass").value);
+  let v=Number(document.getElementById("energyVelocity").value);
+  let h=Number(document.getElementById("energyHeight").value);
+  let g=9.81;
+  let totalEnergy = 0.5*m*v*v + m*g*h;
+  document.getElementById("energyResult").textContent = totalEnergy.toFixed(2);
+}
+function calculateDensity(){
+  let m=Number(document.getElementById("massDensity").value);
+  let v=Number(document.getElementById("volumeDensity").value);
+  document.getElementById("densityResult").textContent = (m/v).toFixed(2);
+}
+function calculatePressure(){
+  let F=Number(document.getElementById("forcePressure").value);
+  let A=Number(document.getElementById("area").value);
+  document.getElementById("pressureResult").textContent = (F/A).toFixed(2);
+}
+function calculateCurrent(){
+  let V=Number(document.getElementById("voltage").value);
+  let R=Number(document.getElementById("resistance").value);
+  document.getElementById("currentResult").textContent = (V/R).toFixed(2);
+}
+function calculateElectricPower(){
+  let V=Number(document.getElementById("voltagePower").value);
+  let I=Number(document.getElementById("currentPower").value);
+  document.getElementById("powerResult").textContent = (V*I).toFixed(2);
+}
+function calculateWavelength(){
+  let v=Number(document.getElementById("waveSpeed").value);
+  let f=Number(document.getElementById("waveFreq").value);
+  document.getElementById("wavelengthResult").textContent = (v/f).toFixed(2);
+}
+function calculateHeat(){
+  let m=Number(document.getElementById("heatMass").value);
+  let c=Number(document.getElementById("specificHeat").value);
+  let dt=Number(document.getElementById("tempChange").value);
+  document.getElementById("heatResult").textContent = (m*c*dt).toFixed(2);
+}
+</script>
+
+<!-- ====================== -->
+<!-- SECTION 7: Kimya -->
+<!-- ====================== -->
+<h2 id="section7">🧪 Kimya</h2>
+<div class="calc-grid">
+
+  <!-- 61. Molarite -->
+  <div class="calculator" id="calc61">
+    <h3>🧴 Molarite</h3>
+    <p>Çözeltinin molaritesini hesaplar (mol/L).</p>
+    <input type="number" id="molSolute" placeholder="Mol miktarı (mol)">
+    <input type="number" id="molVolume" placeholder="Hacim (L)">
+    <button onclick="calculateMolarity()">Hesapla</button>
+    <p>Sonuç: <span id="molarityResult">0</span> M</p>
+  </div>
+
+  <!-- 62. Mol Dönüştürücü -->
+  <div class="calculator" id="calc62">
+    <h3>⚗️ Mol Dönüştürücü</h3>
+    <p>Kütle ve mol kütlesini kullanarak mol sayısını hesaplar.</p>
+    <input type="number" id="massMol" placeholder="Kütle (g)">
+    <input type="number" id="molarMass" placeholder="Mol kütlesi (g/mol)">
+    <button onclick="calculateMol()">Hesapla</button>
+    <p>Sonuç: <span id="molResult">0</span> mol</p>
+  </div>
+
+  <!-- 63. Yoğunluk (Kimya) -->
+  <div class="calculator" id="calc63">
+    <h3>⚖️ Yoğunluk (Kimya)</h3>
+    <p>Kütle ve hacimden yoğunluğu hesaplar (g/mL).</p>
+    <input type="number" id="massChem" placeholder="Kütle (g)">
+    <input type="number" id="volumeChem" placeholder="Hacim (mL)">
+    <button onclick="calculateDensityChem()">Hesapla</button>
+    <p>Sonuç: <span id="densityChemResult">0</span> g/mL</p>
+  </div>
+
+  <!-- 64. Gaz Kanunu -->
+  <div class="calculator" id="calc64">
+    <h3>🌬 Gaz Kanunu</h3>
+    <p>PV = nRT kullanarak bilinmeyeni hesaplar.</p>
+    <input type="number" id="pressure" placeholder="Basınç (atm)">
+    <input type="number" id="volumeGas" placeholder="Hacim (L)">
+    <input type="number" id="molesGas" placeholder="Mol sayısı (mol)">
+    <input type="number" id="temperatureGas" placeholder="Sıcaklık (K)">
+    <button onclick="calculateGas()">Hesapla</button>
+    <p>Sonuç: <span id="gasResult">0</span></p>
+  </div>
+
+  <!-- 65. Reaksiyon Verimi -->
+  <div class="calculator" id="calc65">
+    <h3>📊 Reaksiyon Verimi</h3>
+    <p>Teorik ve gerçek ürün kullanarak % verimi hesaplar.</p>
+    <input type="number" id="actualYield" placeholder="Gerçek Ürün (g)">
+    <input type="number" id="theoreticalYield" placeholder="Teorik Ürün (g)">
+    <button onclick="calculateYield()">Hesapla</button>
+    <p>Sonuç: <span id="yieldResult">0</span> %</p>
+  </div>
+
+  <!-- 66. Seyreltme -->
+  <div class="calculator" id="calc66">
+    <h3>💧 Seyreltme</h3>
+    <p>Molarite ve hacmi kullanarak yeni çözeltinin molaritesini hesaplar.</p>
+    <input type="number" id="c1" placeholder="Başlangıç Molaritesi (M)">
+    <input type="number" id="v1" placeholder="Başlangıç Hacmi (L)">
+    <input type="number" id="v2" placeholder="Yeni Hacim (L)">
+    <button onclick="calculateDilution()">Hesapla</button>
+    <p>Sonuç: <span id="dilutionResult">0</span> M</p>
+  </div>
+
+  <!-- 67. pH -->
+  <div class="calculator" id="calc67">
+    <h3>🧂 pH</h3>
+    <p>Hidrojen iyon konsantrasyonundan <span class="bold">pH</span> hesaplar.</p>
+    <input type="number" id="hConc" placeholder="[H⁺] (mol/L)">
+    <button onclick="calculatePH()">Hesapla</button>
+    <p>Sonuç: <span id="pHResult">0</span></p>
+  </div>
+
+  <!-- 68. Kütle Yüzdesi -->
+  <div class="calculator" id="calc68">
+    <h3>⚖️ Kütle Yüzdesi</h3>
+    <p>Bir bileşenin toplam kütleye oranını % olarak hesaplar.</p>
+    <input type="number" id="massPart" placeholder="Bileşen Kütle (g)">
+    <input type="number" id="massTotal" placeholder="Toplam Kütle (g)">
+    <button onclick="calculateMassPercent()">Hesapla</button>
+    <p>Sonuç: <span id="massPercentResult">0</span> %</p>
+  </div>
+
+  <!-- 69. Atom Kütlesi -->
+  <div class="calculator" id="calc69">
+    <h3>🧬 Atom Kütlesi</h3>
+    <p>İzotopların kütle ve bolluk oranlarını kullanarak <span class="bold">ortalama atom kütlesini</span> hesaplar.</p>
+    <input type="number" id="mass1" placeholder="İzotop 1 kütle (u)">
+    <input type="number" id="abundance1" placeholder="İzotop 1 %">
+    <input type="number" id="mass2" placeholder="İzotop 2 kütle (u)">
+    <input type="number" id="abundance2" placeholder="İzotop 2 %">
+    <button onclick="calculateAtomicMass()">Hesapla</button>
+    <p>Sonuç: <span id="atomicMassResult">0</span> u</p>
+  </div>
+
+  <!-- 70. Gaz Yoğunluğu -->
+  <div class="calculator" id="calc70">
+    <h3>🌫 Gaz Yoğunluğu</h3>
+    <p>Mol kütlesi, basınç ve sıcaklığa göre <span class="bold">gaz yoğunluğunu</span> hesaplar.</p>
+    <input type="number" id="molarMassGas" placeholder="Mol Kütlesi (g/mol)">
+    <input type="number" id="pressureGas" placeholder="Basınç (atm)">
+    <input type="number" id="temperatureGasDensity" placeholder="Sıcaklık (K)">
+    <button onclick="calculateGasDensity()">Hesapla</button>
+    <p>Sonuç: <span id="gasDensityResult">0</span> g/L</p>
+  </div>
+
+</div>
+
+<script>
+function calculateMolarity(){
+  let mol=Number(document.getElementById("molSolute").value);
+  let vol=Number(document.getElementById("molVolume").value);
+  document.getElementById("molarityResult").textContent=(mol/vol).toFixed(2);
+}
+function calculateMol(){
+  let mass=Number(document.getElementById("massMol").value);
+  let molar=Number(document.getElementById("molarMass").value);
+  document.getElementById("molResult").textContent=(mass/molar).toFixed(2);
+}
+function calculateDensityChem(){
+  let m=Number(document.getElementById("massChem").value);
+  let v=Number(document.getElementById("volumeChem").value);
+  document.getElementById("densityChemResult").textContent=(m/v).toFixed(2);
+}
+function calculateGas(){
+  let P=Number(document.getElementById("pressure").value);
+  let V=Number(document.getElementById("volumeGas").value);
+  let n=Number(document.getElementById("molesGas").value);
+  let T=Number(document.getElementById("temperatureGas").value);
+  let R=0.0821;
+  document.getElementById("gasResult").textContent=(P*V/(n*R*T)).toFixed(2);
+}
+function calculateYield(){
+  let actual=Number(document.getElementById("actualYield").value);
+  let theoretical=Number(document.getElementById("theoreticalYield").value);
+  document.getElementById("yieldResult").textContent=((actual/theoretical)*100).toFixed(2);
+}
+function calculateDilution(){
+  let C1=Number(document.getElementById("c1").value);
+  let V1=Number(document.getElementById("v1").value);
+  let V2=Number(document.getElementById("v2").value);
+  document.getElementById("dilutionResult").textContent=((C1*V1)/V2).toFixed(2);
+}
+function calculatePH(){
+  let H=Number(document.getElementById("hConc").value);
+  document.getElementById("pHResult").textContent=(-Math.log10(H)).toFixed(2);
+}
+function calculateMassPercent(){
+  let part=Number(document.getElementById("massPart").value);
+  let total=Number(document.getElementById("massTotal").value);
+  document.getElementById("massPercentResult").textContent=((part/total)*100).toFixed(2);
+}
+function calculateAtomicMass(){
+  let m1=Number(document.getElementById("mass1").value);
+  let a1=Number(document.getElementById("abundance1").value)/100;
+  let m2=Number(document.getElementById("mass2").value);
+  let a2=Number(document.getElementById("abundance2").value)/100;
+  document.getElementById("atomicMassResult").textContent=(m1*a1 + m2*a2).toFixed(2);
+}
+function calculateGasDensity(){
+  let M=Number(document.getElementById("molarMassGas").value);
+  let P=Number(document.getElementById("pressureGas").value);
+  let T=Number(document.getElementById("temperatureGasDensity").value);
+  let R=0.0821;
+  document.getElementById("gasDensityResult").textContent=((M*P)/(R*T)).toFixed(2);
+}
+</script>
+
+<!-- ====================== -->
+<!-- SECTION 8: Dönüştürücüler -->
+<!-- ====================== -->
+<h2 id="section8">🌍 Dönüştürücüler</h2>
+<div class="calc-grid">
+
+  <!-- 71. Uzunluk -->
+  <div class="calculator" id="calc71">
+    <h3>📏 Uzunluk Dönüştürücü</h3>
+    <p>Metre ve kilometre gibi birimler arasında dönüşüm yapar.</p>
+    <input type="number" id="lengthInput" placeholder="Değer">
+    <select id="lengthFrom">
+      <option value="m">Metre (m)</option>
+      <option value="km">Kilometre (km)</option>
+      <option value="cm">Santimetre (cm)</option>
+    </select>
+    <select id="lengthTo">
+      <option value="m">Metre (m)</option>
+      <option value="km">Kilometre (km)</option>
+      <option value="cm">Santimetre (cm)</option>
+    </select>
+    <button onclick="convertLength()">Hesapla</button>
+    <p>Sonuç: <span id="lengthResult">0</span></p>
+  </div>
+
+  <!-- 72. Ağırlık -->
+  <div class="calculator" id="calc72">
+    <h3>⚖️ Ağırlık Dönüştürücü</h3>
+    <p>Gram, kilogram ve ton birimleri arasında dönüşüm yapar.</p>
+    <input type="number" id="weightInput" placeholder="Değer">
+    <select id="weightFrom">
+      <option value="g">Gram (g)</option>
+      <option value="kg">Kilogram (kg)</option>
+      <option value="t">Ton (t)</option>
+    </select>
+    <select id="weightTo">
+      <option value="g">Gram (g)</option>
+      <option value="kg">Kilogram (kg)</option>
+      <option value="t">Ton (t)</option>
+    </select>
+    <button onclick="convertWeight()">Hesapla</button>
+    <p>Sonuç: <span id="weightResult">0</span></p>
+  </div>
+
+  <!-- 73. Hacim -->
+  <div class="calculator" id="calc73">
+    <h3>🧴 Hacim Dönüştürücü</h3>
+    <p>Litre ve mililitre gibi hacim birimleri arasında dönüşüm yapar.</p>
+    <input type="number" id="volumeInput" placeholder="Değer">
+    <select id="volumeFrom">
+      <option value="L">Litre (L)</option>
+      <option value="mL">Mililitre (mL)</option>
+    </select>
+    <select id="volumeTo">
+      <option value="L">Litre (L)</option>
+      <option value="mL">Mililitre (mL)</option>
+    </select>
+    <button onclick="convertVolume()">Hesapla</button>
+    <p>Sonuç: <span id="volumeResult">0</span></p>
+  </div>
+
+  <!-- 74. Alan -->
+  <div class="calculator" id="calc74">
+    <h3>🗺 Alan Dönüştürücü</h3>
+    <p>Metrekare ve kilometrekare gibi alan birimleri arasında dönüşüm yapar.</p>
+    <input type="number" id="areaInput" placeholder="Değer">
+    <select id="areaFrom">
+      <option value="m2">m²</option>
+      <option value="km2">km²</option>
+    </select>
+    <select id="areaTo">
+      <option value="m2">m²</option>
+      <option value="km2">km²</option>
+    </select>
+    <button onclick="convertArea()">Hesapla</button>
+    <p>Sonuç: <span id="areaResult">0</span></p>
+  </div>
+
+  <!-- 75. Sıcaklık -->
+  <div class="calculator" id="calc75">
+    <h3>🌡 Sıcaklık Dönüştürücü</h3>
+    <p>Celsius, Fahrenheit ve Kelvin arasında dönüşüm yapar.</p>
+    <input type="number" id="tempInput" placeholder="Değer">
+    <select id="tempFrom">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+    <select id="tempTo">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+    <button onclick="convertTemperature()">Hesapla</button>
+    <p>Sonuç: <span id="tempResult">0</span></p>
+  </div>
+
+  <!-- 76. Zaman -->
+  <div class="calculator" id="calc76">
+    <h3>⏳ Zaman Dönüştürücü</h3>
+    <p>Saniye, dakika ve saat birimleri arasında dönüşüm yapar.</p>
+    <input type="number" id="timeInput" placeholder="Değer">
+    <select id="timeFrom">
+      <option value="s">Saniye</option>
+      <option value="min">Dakika</option>
+      <option value="h">Saat</option>
+    </select>
+    <select id="timeTo">
+      <option value="s">Saniye</option>
+      <option value="min">Dakika</option>
+      <option value="h">Saat</option>
+    </select>
+    <button onclick="convertTime()">Hesapla</button>
+    <p>Sonuç: <span id="timeResult">0</span></p>
+  </div>
+
+  <!-- 77. Veri Boyutu -->
+  <div class="calculator" id="calc77">
+    <h3>💾 Veri Boyutu Dönüştürücü</h3>
+    <p>Byte, KB, MB ve GB arasında dönüşüm yapar.</p>
+    <input type="number" id="dataInput" placeholder="Değer">
+    <select id="dataFrom">
+      <option value="B">Byte</option>
+      <option value="KB">KB</option>
+      <option value="MB">MB</option>
+      <option value="GB">GB</option>
+    </select>
+    <select id="dataTo">
+      <option value="B">Byte</option>
+      <option value="KB">KB</option>
+      <option value="MB">MB</option>
+      <option value="GB">GB</option>
+    </select>
+    <button onclick="convertData()">Hesapla</button>
+    <p>Sonuç: <span id="dataResult">0</span></p>
+  </div>
+
+  <!-- 78. Hız -->
+  <div class="calculator" id="calc78">
+    <h3>🏎 Hız Dönüştürücü</h3>
+    <p>km/h ve m/s birimleri arasında dönüşüm yapar.</p>
+    <input type="number" id="speedInput" placeholder="Değer">
+    <select id="speedFrom">
+      <option value="kmh">km/h</option>
+      <option value="ms">m/s</option>
+    </select>
+    <select id="speedTo">
+      <option value="kmh">km/h</option>
+      <option value="ms">m/s</option>
+    </select>
+    <button onclick="convertSpeed()">Hesapla</button>
+    <p>Sonuç: <span id="speedResult">0</span></p>
+  </div>
+
+  <!-- 79. Enerji -->
+  <div class="calculator" id="calc79">
+    <h3>⚡ Enerji Dönüştürücü</h3>
+    <p>Joule, kalori ve kWh arasında dönüşüm yapar.</p>
+    <input type="number" id="energyInput" placeholder="Değer">
+    <select id="energyFrom">
+      <option value="J">Joule (J)</option>
+      <option value="cal">Kalori (cal)</option>
+      <option value="kWh">kWh</option>
+    </select>
+    <select id="energyTo">
+      <option value="J">Joule (J)</option>
+      <option value="cal">Kalori (cal)</option>
+      <option value="kWh">kWh</option>
+    </select>
+    <button onclick="convertEnergy()">Hesapla</button>
+    <p>Sonuç: <span id="energyResult">0</span></p>
+  </div>
+
+  <!-- 80. Para Birimi -->
+  <div class="calculator" id="calc80">
+    <h3>💵 Para Birimi Dönüştürücü</h3>
+    <p>TL, USD ve EUR arasında dönüşüm yapar. (Örnek sabit kurlar)</p>
+    <input type="number" id="currencyInput" placeholder="Değer">
+    <select id="currencyFrom">
+      <option value="TRY">TL</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+    </select>
+    <select id="currencyTo">
+      <option value="TRY">TL</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+    </select>
+    <button onclick="convertCurrency()">Hesapla</button>
+    <p>Sonuç: <span id="currencyResult">0</span></p>
+  </div>
+
+</div>
+
+<script>
+function convertLength(){
+  let val=Number(document.getElementById("lengthInput").value);
+  let from=document.getElementById("lengthFrom").value;
+  let to=document.getElementById("lengthTo").value;
+  const factors = {m:1, km:1000, cm:0.01};
+  document.getElementById("lengthResult").textContent=(val*factors[from]/factors[to]).toFixed(2);
+}
+function convertWeight(){
+  let val=Number(document.getElementById("weightInput").value);
+  let from=document.getElementById("weightFrom").value;
+  let to=document.getElementById("weightTo").value;
+  const factors={g:1, kg:1000, t:1000000};
+  document.getElementById("weightResult").textContent=(val*factors[from]/factors[to]).toFixed(2);
+}
+function convertVolume(){
+  let val=Number(document.getElementById("volumeInput").value);
+  let from=document.getElementById("volumeFrom").value;
+  let to=document.getElementById("volumeTo").value;
+  const factors={L:1, mL:0.001};
+  document.getElementById("volumeResult").textContent=(val*factors[from]/factors[to]).toFixed(2);
+}
+function convertArea(){
+  let val=Number(document.getElementById("areaInput").value);
+  let from=document.getElementById("areaFrom").value;
+  let to=document.getElementById("areaTo").value;
+  const factors={m2:1, km2:1000000};
+  document.getElementById("areaResult").textContent=(val*factors[from]/factors[to]).toFixed(2);
+}
+function convertTemperature(){
+  let val=Number(document.getElementById("tempInput").value);
+  let from=document.getElementById("tempFrom").value;
+  let to=document.getElementById("tempTo").value;
+  let res=val;
+  if(from==="C"){
+    if(to==="F") res=val*9/5+32;
+    else if(to==="K") res=val+273.15;
+  }else if(from==="F"){
+    if(to==="C") res=(val-32)*5/9;
+    else if(to==="K") res=(val-32)*5/9+273.15;
+  }else if(from==="K"){
+    if(to==="C") res=val-273.15;
+    else if(to==="F") res=(val-273.15)*9/5+32;
+  }
+  document.getElementById("tempResult").textContent=res.toFixed(2);
+}
+function convertTime(){
+  let val=Number(document.getElementById("timeInput").value);
+  let from=document.getElementById("timeFrom").value;
+  let to=document.getElementById("timeTo").value;
+  const factors={s:1, min:60, h:3600};
+  document.getElementById("timeResult").textContent=(val*factors[from]/factors[to]).toFixed(2);
+}
+function convertData(){
+  let val=Number(document.getElementById("dataInput").value);
+  let from=document.getElementById("dataFrom").value;
+  let to=document.getElementById("dataTo").value;
+  const factors={B:1, KB:1024, MB:1024*1024, GB:1024*1024*1024};
+  document.getElementById("dataResult").textContent=(val*factors[from]/factors[to]).toFixed(2);
+}
+function convertSpeed(){
+  let val=Number(document.getElementById("speedInput").value);
+  let from=document.getElementById("speedFrom").value;
+  let to=document.getElementById("speedTo").value;
+  const factors={kmh:1, ms:3.6};
+  document.getElementById("speedResult").textContent=(val*factors[from]/factors[to]).toFixed(2);
+}
+function convertEnergy(){
+  let val=Number(document.getElementById("energyInput").value);
+  let from=document.getElementById("energyFrom").value;
+  let to=document.getElementById("energyTo").value;
+  const factors={J:1, cal:4.184, kWh:3600000};
+  document.getElementById("energyResult").textContent=(val*factors[from]/factors[to]).toFixed(2);
+}
+function convertCurrency(){
+  let val=Number(document.getElementById("currencyInput").value);
+  let from=document.getElementById("currencyFrom").value;
+  let to=document.getElementById("currencyTo").value;
+  const rates={TRY:1, USD:25, EUR:27}; // Örnek sabit kur
+  document.getElementById("currencyResult").textContent=(val*rates[from]/rates[to]).toFixed(2);
+}
+</script>
+
+<!-- ====================== -->
+<!-- SECTION 9: Günlük & Eğlencelik -->
+<!-- ====================== -->
+<h2 id="section9">🍽 Günlük & Eğlencelik</h2>
+<div class="calc-grid">
+
+  <!-- 81. Bahşiş -->
+  <div class="calculator" id="calc81">
+    <h3>💰 Bahşiş Hesaplayıcı</h3>
+    <p>Hesap toplamına göre <span class="bold">bahşiş miktarını</span> hesaplar.</p>
+    <input type="number" id="tipBill" placeholder="Hesap Tutarı">
+    <input type="number" id="tipPercent" placeholder="Bahşiş %">
+    <button onclick="calculateTip()">Hesapla</button>
+    <p>Bahşiş: <span id="tipResult">0</span></p>
+  </div>
+
+  <!-- 82. Fatura Paylaştırıcı -->
+  <div class="calculator" id="calc82">
+    <h3>📄 Fatura Paylaştırıcı</h3>
+    <p>Toplam faturayı kişi sayısına göre <span class="bold">paylaştırır</span>.</p>
+    <input type="number" id="billTotal" placeholder="Fatura Tutarı">
+    <input type="number" id="billPeople" placeholder="Kişi Sayısı">
+    <button onclick="splitBill()">Hesapla</button>
+    <p>Kişi Başı: <span id="billResult">0</span></p>
+  </div>
+
+  <!-- 83. Zaman Farkı -->
+  <div class="calculator" id="calc83">
+    <h3>⏱ Zaman Farkı</h3>
+    <p>İki tarih/saat arasındaki <span class="bold">farkı</span> hesaplar.</p>
+    <input type="datetime-local" id="date1">
+    <input type="datetime-local" id="date2">
+    <button onclick="calculateTimeDiff()">Hesapla</button>
+    <p>Fark: <span id="timeDiffResult">0</span> gün</p>
+  </div>
+
+  <!-- 84. Tarih Ekleme/Çıkarma -->
+  <div class="calculator" id="calc84">
+    <h3>📅 Tarih Ekle/Çıkar</h3>
+    <p>Belirli gün sayısını mevcut tarihe <span class="bold">ekler veya çıkarır</span>.</p>
+    <input type="date" id="baseDate">
+    <input type="number" id="daysOffset" placeholder="Gün sayısı (+/-)">
+    <button onclick="adjustDate()">Hesapla</button>
+    <p>Yeni Tarih: <span id="newDateResult">0</span></p>
+  </div>
+
+  <!-- 85. Yaş -->
+  <div class="calculator" id="calc85">
+    <h3>🎂 Yaş Hesaplayıcı</h3>
+    <p>Doğum tarihinize göre <span class="bold">yaşınızı</span> hesaplar.</p>
+    <input type="date" id="birthDate">
+    <button onclick="calculateAge()">Hesapla</button>
+    <p>Yaş: <span id="ageResult">0</span> yıl</p>
+  </div>
+
+  <!-- 86. Doğum Günü Sayaç -->
+  <div class="calculator" id="calc86">
+    <h3>🎉 Doğum Günü Sayaç</h3>
+    <p>Sonraki doğum gününüze kaç gün kaldığını <span class="bold">hesaplar</span>.</p>
+    <input type="date" id="nextBirthday">
+    <button onclick="birthdayCountdown()">Hesapla</button>
+    <p>Kalan Gün: <span id="birthdayResult">0</span></p>
+  </div>
+
+  <!-- 87. Kalori Takipçisi -->
+  <div class="calculator" id="calc87">
+    <h3>🍎 Kalori Takipçisi</h3>
+    <p>Günlük kalori tüketimini takip eder.</p>
+    <input type="number" id="calorieIntake" placeholder="Tüketilen Kalori">
+    <input type="number" id="calorieBurn" placeholder="Yakılan Kalori">
+    <button onclick="calculateCalories()">Hesapla</button>
+    <p>Net Kalori: <span id="calorieResult">0</span></p>
+  </div>
+
+  <!-- 88. Harcama Takipçisi -->
+  <div class="calculator" id="calc88">
+    <h3>💸 Harcama Takipçisi</h3>
+    <p>Gelir ve giderlere göre <span class="bold">bütçenizi</span> hesaplar.</p>
+    <input type="number" id="income" placeholder="Gelir">
+    <input type="number" id="expense" placeholder="Gider">
+    <button onclick="calculateBudget()">Hesapla</button>
+    <p>Kalan Bütçe: <span id="budgetResult">0</span></p>
+  </div>
+
+  <!-- 89. Yol Süresi -->
+  <div class="calculator" id="calc89">
+    <h3>🚗 Yol Süresi Hesaplayıcı</h3>
+    <p>Mesafe ve hız bilgisine göre <span class="bold">sürüş süresini</span> hesaplar.</p>
+    <input type="number" id="distance" placeholder="Mesafe (km)">
+    <input type="number" id="speed" placeholder="Ortalama Hız (km/h)">
+    <button onclick="calculateTravelTime()">Hesapla</button>
+    <p>Süre: <span id="travelResult">0</span> saat</p>
+  </div>
+
+  <!-- 90. Yakıt Tüketimi -->
+  <div class="calculator" id="calc90">
+    <h3>⛽ Yakıt Tüketimi Hesaplayıcı</h3>
+    <p>Mesafe ve yakıt bilgisine göre <span class="bold">yakıt tüketimini</span> hesaplar.</p>
+    <input type="number" id="fuelDistance" placeholder="Mesafe (km)">
+    <input type="number" id="fuelAmount" placeholder="Yakıt Tüketimi (L)">
+    <button onclick="calculateFuel()">Hesapla</button>
+    <p>Yakıt Tüketimi: <span id="fuelResult">0</span> L/100km</p>
+  </div>
+
+</div>
+
+<script>
+function calculateTip(){
+  let bill=Number(document.getElementById("tipBill").value);
+  let percent=Number(document.getElementById("tipPercent").value);
+  document.getElementById("tipResult").textContent=(bill*percent/100).toFixed(2);
+}
+function splitBill(){
+  let total=Number(document.getElementById("billTotal").value);
+  let people=Number(document.getElementById("billPeople").value);
+  document.getElementById("billResult").textContent=(total/people).toFixed(2);
+}
+function calculateTimeDiff(){
+  let d1=new Date(document.getElementById("date1").value);
+  let d2=new Date(document.getElementById("date2").value);
+  let diff=Math.abs(d2-d1)/(1000*60*60*24);
+  document.getElementById("timeDiffResult").textContent=diff.toFixed(2);
+}
+function adjustDate(){
+  let base=new Date(document.getElementById("baseDate").value);
+  let offset=Number(document.getElementById("daysOffset").value);
+  base.setDate(base.getDate()+offset);
+  document.getElementById("newDateResult").textContent=base.toISOString().split("T")[0];
+}
+function calculateAge(){
+  let birth=new Date(document.getElementById("birthDate").value);
+  let today=new Date();
+  let age=today.getFullYear()-birth.getFullYear();
+  if(today.getMonth()<birth.getMonth()||(today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate())) age--;
+  document.getElementById("ageResult").textContent=age;
+}
+function birthdayCountdown(){
+  let bday=new Date(document.getElementById("nextBirthday").value);
+  let today=new Date();
+  let diff=Math.ceil((bday-today)/(1000*60*60*24));
+  document.getElementById("birthdayResult").textContent=diff>0?diff:0;
+}
+function calculateCalories(){
+  let intake=Number(document.getElementById("calorieIntake").value);
+  let burn=Number(document.getElementById("calorieBurn").value);
+  document.getElementById("calorieResult").textContent=(intake-burn).toFixed(2);
+}
+function calculateBudget(){
+  let income=Number(document.getElementById("income").value);
+  let expense=Number(document.getElementById("expense").value);
+  document.getElementById("budgetResult").textContent=(income-expense).toFixed(2);
+}
+function calculateTravelTime(){
+  let distance=Number(document.getElementById("distance").value);
+  let speed=Number(document.getElementById("speed").value);
+  document.getElementById("travelResult").textContent=(distance/speed).toFixed(2);
+}
+function calculateFuel(){
+  let distance=Number(document.getElementById("fuelDistance").value);
+  let fuel=Number(document.getElementById("fuelAmount").value);
+  document.getElementById("fuelResult").textContent=((fuel/distance)*100).toFixed(2);
+}
+</script>
+
+<!-- ====================== -->
+<!-- SECTION 10: Teknoloji & Dijital -->
+<!-- ====================== -->
+<h2 id="section10">💻 Teknoloji & Dijital</h2>
+<div class="calc-grid">
+
+  <!-- 91. IP Alt Ağ -->
+  <div class="calculator" id="calc91">
+    <h3>🌐 IP Alt Ağ Hesaplayıcı</h3>
+    <p>IP adresi ve subnet ile <span class="bold">alt ağ bilgisini</span hesaplar>.</p>
+    <input type="text" id="ipAddress" placeholder="IP Adresi (örn: 192.168.1.0)">
+    <input type="number" id="subnetMask" placeholder="Subnet /24">
+    <button onclick="calculateSubnet()">Hesapla</button>
+    <p>Alt Ağ: <span id="subnetResult">-</span></p>
+  </div>
+
+  <!-- 92. Dosya Aktarım Süresi -->
+  <div class="calculator" id="calc92">
+    <h3>📂 Dosya Aktarım Süresi</h3>
+    <p>Dosya boyutu ve hız ile <span class="bold">tahmini süreyi</span> hesaplar.</p>
+    <input type="number" id="fileSize" placeholder="Dosya Boyutu (MB)">
+    <input type="number" id="transferSpeed" placeholder="Hız (MB/s)">
+    <button onclick="calculateTransfer()">Hesapla</button>
+    <p>Süre: <span id="transferResult">0</span> saniye</p>
+  </div>
+
+  <!-- 93. İndirme Süresi -->
+  <div class="calculator" id="calc93">
+    <h3>⬇️ İndirme Süresi</h3>
+    <p>Dosya boyutu ve internet hızı ile <span class="bold">indirme süresini</span> hesaplar.</p>
+    <input type="number" id="downloadSize" placeholder="Dosya Boyutu (MB)">
+    <input type="number" id="downloadSpeed" placeholder="Hız (Mbps)">
+    <button onclick="calculateDownload()">Hesapla</button>
+    <p>Süre: <span id="downloadResult">0</span> saniye</p>
+  </div>
+
+  <!-- 94. Pil Ömrü -->
+  <div class="calculator" id="calc94">
+    <h3>🔋 Pil Ömrü</h3>
+    <p>Batarya kapasitesi ve tüketim ile <span class="bold">tahmini kullanım süresini</span> hesaplar.</p>
+    <input type="number" id="batteryCapacity" placeholder="mAh">
+    <input type="number" id="deviceUsage" placeholder="mA Tüketim">
+    <button onclick="calculateBattery()">Hesapla</button>
+    <p>Pil Ömrü: <span id="batteryResult">0</span> saat</p>
+  </div>
+
+  <!-- 95. Veri Depolama -->
+  <div class="calculator" id="calc95">
+    <h3>💾 Veri Depolama</h3>
+    <p>Dosya boyutu ve depolama ile <span class="bold">ne kadar alan kaldığını</span> hesaplar.</p>
+    <input type="number" id="storageTotal" placeholder="Toplam Alan (GB)">
+    <input type="number" id="storageUsed" placeholder="Kullanılan Alan (GB)">
+    <button onclick="calculateStorage()">Hesapla</button>
+    <p>Kalan Alan: <span id="storageResult">0</span> GB</p>
+  </div>
+
+  <!-- 96. Ekran PPI -->
+  <div class="calculator" id="calc96">
+    <h3>📱 Ekran PPI</h3>
+    <p>Ekran boyutu ve çözünürlük ile <span class="bold">PPI değerini</span> hesaplar.</p>
+    <input type="number" id="screenWidth" placeholder="Genişlik (px)">
+    <input type="number" id="screenHeight" placeholder="Yükseklik (px)">
+    <input type="number" id="screenInches" placeholder="Ekran Boyutu (inch)">
+    <button onclick="calculatePPI()">Hesapla</button>
+    <p>PPI: <span id="ppiResult">0</span></p>
+  </div>
+
+  <!-- 97. FPS / Hz -->
+  <div class="calculator" id="calc97">
+    <h3>🎮 FPS / Hz</h3>
+    <p>Ekran yenileme ve GPU ile <span class="bold">FPS değerini</span> tahmin eder.</p>
+    <input type="number" id="frameRate" placeholder="FPS">
+    <input type="number" id="refreshRate" placeholder="Hz">
+    <button onclick="calculateFPS()">Hesapla</button>
+    <p>Performans: <span id="fpsResult">-</span></p>
+  </div>
+
+  <!-- 98. Kripto Getiri -->
+  <div class="calculator" id="calc98">
+    <h3>💰 Kripto Getiri</h3>
+    <p>Başlangıç ve bitiş fiyatı ile <span class="bold">getiri yüzdesini</span> hesaplar.</p>
+    <input type="number" id="cryptoStart" placeholder="Başlangıç Fiyatı">
+    <input type="number" id="cryptoEnd" placeholder="Bitiş Fiyatı">
+    <button onclick="calculateCrypto()">Hesapla</button>
+    <p>Getiri: <span id="cryptoResult">0</span>%</p>
+  </div>
+
+  <!-- 99. Bulut Depolama Maliyeti -->
+  <div class="calculator" id="calc99">
+    <h3>☁️ Bulut Depolama Maliyeti</h3>
+    <p>Depolama alanı ve birim fiyat ile <span class="bold">toplam maliyeti</span> hesaplar.</p>
+    <input type="number" id="cloudSize" placeholder="Alan (GB)">
+    <input type="number" id="cloudPrice" placeholder="Birim Fiyat (₺/GB)">
+    <button onclick="calculateCloud()">Hesapla</button>
+    <p>Maliyet: <span id="cloudResult">0</span> ₺</p>
+  </div>
+
+  <!-- 100. Sunucu Uptime -->
+  <div class="calculator" id="calc100">
+    <h3>🖥 Sunucu Uptime</h3>
+    <p>Sunucu çalışma süresi ve downtime ile <span class="bold">uptime oranını</span> hesaplar.</p>
+    <input type="number" id="uptimeHours" placeholder="Çalışma Saatleri">
+    <input type="number" id="downtimeHours" placeholder="Kesinti Saatleri">
+    <button onclick="calculateUptime()">Hesapla</button>
+    <p>Uptime: <span id="uptimeResult">0</span>%</p>
+  </div>
+
+</div>
+
+<script>
+function calculateSubnet(){
+  let ip=document.getElementById("ipAddress").value;
+  let mask=Number(document.getElementById("subnetMask").value);
+  document.getElementById("subnetResult").textContent=`${ip}/${mask}`;
+}
+function calculateTransfer(){
+  let size=Number(document.getElementById("fileSize").value);
+  let speed=Number(document.getElementById("transferSpeed").value);
+  document.getElementById("transferResult").textContent=(size/speed).toFixed(2);
+}
+function calculateDownload(){
+  let size=Number(document.getElementById("downloadSize").value);
+  let speed=Number(document.getElementById("downloadSpeed").value);
+  let seconds=(size*8)/(speed*1000000)*1e6/1e6; // convert Mbps to MB/s approx
+  document.getElementById("downloadResult").textContent=seconds.toFixed(2);
+}
+function calculateBattery(){
+  let cap=Number(document.getElementById("batteryCapacity").value);
+  let usage=Number(document.getElementById("deviceUsage").value);
+  document.getElementById("batteryResult").textContent=(cap/usage).toFixed(2);
+}
+function calculateStorage(){
+  let total=Number(document.getElementById("storageTotal").value);
+  let used=Number(document.getElementById("storageUsed").value);
+  document.getElementById("storageResult").textContent=(total-used).toFixed(2);
+}
+function calculatePPI(){
+  let w=Number(document.getElementById("screenWidth").value);
+  let h=Number(document.getElementById("screenHeight").value);
+  let inch=Number(document.getElementById("screenInches").value);
+  let ppi=Math.sqrt(w*w+h*h)/inch;
+  document.getElementById("ppiResult").textContent=ppi.toFixed(2);
+}
+function calculateFPS(){
+  let fps=Number(document.getElementById("frameRate").value);
+  let hz=Number(document.getElementById("refreshRate").value);
+  document.getElementById("fpsResult").textContent=fps>=hz?"Tavan FPS":fps;
+}
+function calculateCrypto(){
+  let start=Number(document.getElementById("cryptoStart").value);
+  let end=Number(document.getElementById("cryptoEnd").value);
+  let gain=((end-start)/start)*100;
+  document.getElementById("cryptoResult").textContent=gain.toFixed(2);
+}
+function calculateCloud(){
+  let size=Number(document.getElementById("cloudSize").value);
+  let price=Number(document.getElementById("cloudPrice").value);
+  document.getElementById("cloudResult").textContent=(size*price).toFixed(2);
+}
+function calculateUptime(){
+  let uptime=Number(document.getElementById("uptimeHours").value);
+  let downtime=Number(document.getElementById("downtimeHours").value);
+  let percent=(uptime/(uptime+downtime))*100;
+  document.getElementById("uptimeResult").textContent=percent.toFixed(2);
+}
+</script>
+
+<!-- ====================== -->
+<!-- SECTION 11: Eğlencelik -->
+<!-- ====================== -->
+<h2 id="section11">🎯 Eğlencelik</h2>
+<div class="calc-grid">
+
+  <!-- 101. Rastgele Sayı Üretici -->
+  <div class="calculator" id="calc101">
+    <h3>🎲 Rastgele Sayı Üretici</h3>
+    <p>İki değer arasında <b>rastgele sayı</b> üretir.</p>
+    <input type="number" id="randMin" placeholder="Min">
+    <input type="number" id="randMax" placeholder="Maks">
+    <button onclick="calcRandom1()">Üret</button>
+    <p>Sonuç: <span id="randResult1">0</span></p>
+  </div>
+
+  <!-- 102. Rastgele Renk Üretici -->
+  <div class="calculator" id="calc102">
+    <h3>🎨 Rastgele Renk Üretici</h3>
+    <p>Rastgele bir <b>hex renk kodu</b> üretir ve rengi gösterir.</p>
+    <p>Sonuç: <span id="randResult2">#FFFFFF</span></p>
+    <div id="colorBox" style="width:100%; height:25px; margin-top:10px; border-radius:6px; border:1px solid #ccc;"></div>
+     <button onclick="calcRandom2()">Üret</button>
+  </div>
+
+  <!-- 103. Zar At -->
+  <div class="calculator" id="calc103">
+    <h3>🎲 Zar At</h3>
+    <p>İki zar atar ve sayılarını gösterir.</p>
+    <p>Sonuç: <span id="randResult3">0, 0</span></p>
+    <div id="diceBox" style="display:flex; justify-content:space-around; margin-top:10px;">
+      <div id="dice1" style="font-size:32px;">⚀</div>
+      <div id="dice2" style="font-size:32px;">⚀</div>
+    </div>
+        <button onclick="calcRandom3()">At</button>
+  </div>
+
+</div> <!-- .calc-grid for Section 11 -->
+
+<script>
+function calcRandom1() {
+  let min = Number(document.getElementById("randMin").value);
+  let max = Number(document.getElementById("randMax").value);
+  if (min > max) [min, max] = [max, min];
+  let rand = Math.floor(Math.random() * (max - min + 1)) + min;
+  document.getElementById("randResult1").textContent = rand;
+}
+
+function calcRandom2() {
+  let randColor = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+  document.getElementById("randResult2").textContent = randColor;
+  document.getElementById("colorBox").style.backgroundColor = randColor;
+}
+
+// Dice unicode characters ⚀ ⚁ ⚂ ⚃ ⚄ ⚅
+function calcRandom3() {
+  let diceUnicode = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+  let d1 = Math.floor(Math.random() * 6);
+  let d2 = Math.floor(Math.random() * 6);
+  document.getElementById("randResult3").textContent = `${d1+1}, ${d2+1}`;
+  document.getElementById("dice1").textContent = diceUnicode[d1];
+  document.getElementById("dice2").textContent = diceUnicode[d2];
+}
+</script>
+
+
+<!-- SECTIONS PLACEHOLDER -->
+<!-- Add your calculator sections here using <section id="calc1"> ... </section> etc. -->
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3 style="color:#0284c7;">🧮 101 Hesapla</h3>
+        <p><strong>101 Hesapla</strong>, finans, sağlık, mühendislik, eğitim ve günlük yaşam için <b>101 farklı online hesaplayıcıyı</b> bir araya getirir. Hızlı, güvenli ve eğlenceli hesaplamalar tek sayfada!</p>
+      </div>
+      <div>
+        <h4 style="color:#0284c7;">🔗 Hızlı Erişim</h4>
+        <ul style="list-style:none; padding:0; margin:0; line-height:1.8;">
+          <li><a href="#section1" style="color:#0f172a; text-decoration:none;">Temel Matematik</a></li>
+          <li><a href="#section2" style="color:#0f172a; text-decoration:none;">Bilimsel Matematik</a></li>
+          <li><a href="#section3" style="color:#0f172a; text-decoration:none;">Finans & Faiz</a></li>
+          <li><a href="#section4" style="color:#0f172a; text-decoration:none;">Sağlık & Fitness</a></li>
+          <li><a href="#section5" style="color:#0f172a; text-decoration:none;">Eğitim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:#0284c7;">🔥 Popüler</h4>
+        <ul style="list-style:none; padding:0; margin:0; line-height:1.8;">
+          <li><a href="#section6" style="color:#0f172a; text-decoration:none;">Fizik & Mühendislik</a></li>
+          <li><a href="#section7" style="color:#0f172a; text-decoration:none;">Kimya</a></li>
+          <li><a href="#section8" style="color:#0f172a; text-decoration:none;">Dönüştürücüler</a></li>
+          <li><a href="#section9" style="color:#0f172a; text-decoration:none;">Günlük & Eğlencelik</a></li>
+          <li><a href="#section10" style="color:#0f172a; text-decoration:none;">Teknoloji & Dijital</a></li>
+          <li><a href="#section11" style="color:#0f172a; text-decoration:none;">Eğlencelik</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:#0284c7;">💬 Güncellemeleri Kaçırma</h4>
+        <p>Yeni hesaplayıcılar eklendiğinde haberdar olun!</p>
+        <form action="https://formspree.io/f/mnngkbrz" method="POST" style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:20px;">
+          <input 
+  type="email" 
+  name="email" 
+  placeholder="E-posta adresiniz" 
+  required 
+  style="flex:0 0 200px; padding:10px 12px; border:1px solid #94a3b8; border-radius:6px; font-size:0.95em;"
+>
+          <button type="submit" style="background:#0284c7; color:white; border:none; padding:10px 16px; border-radius:6px; cursor:pointer; transition:background 0.3s;" onmouseover="this.style.background='#0369a1'" onmouseout="this.style.background='#0284c7'">Gönder</button>
+        </form>
+        <div style="margin-top:10px;">
+          <a href="#" aria-label="Twitter" style="margin-right:8px; color:#0284c7;">🐦</a>
+          <a href="#" aria-label="Facebook" style="margin-right:8px; color:#0284c7;">📘</a>
+          <a href="#" aria-label="Instagram" style="color:#0284c7;">📸</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; border-top:1px solid #e2e8f0; margin-top:40px; padding-top:15px; font-size:14px; color:#334155;">
+      <p>© <span id="year"></span> <strong>101 Hesapla</strong> — Tüm Hakları Saklıdır.</p>
+      <p style="font-size:12px;">Oluşturulma: <a href="https://hesapla.42web.io" style="color:#0284c7; text-decoration:none;">hesapla.42web.io</a></p>
+    </div>
+    <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+  </footer>
+
+</div> <!-- end content-wrapper -->
+
+<!-- Scroll Top Button -->
+<button id="scrollTopBtn" title="Yukarı Çık">⬆️</button>
+<script>
+const scrollBtn = document.getElementById("scrollTopBtn");
+window.addEventListener("scroll", () => {
+  if(document.body.scrollTop>300||document.documentElement.scrollTop>300){scrollBtn.style.display="block";}else{scrollBtn.style.display="none";}
+});
+scrollBtn.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"});});
+</script>
+
+</body>
+</html>
